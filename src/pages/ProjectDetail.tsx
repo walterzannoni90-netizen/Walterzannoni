@@ -1,5 +1,5 @@
 import { useParams, Link } from "react-router";
-import { ArrowLeft, Calendar, Tag, CheckCircle2, Github, Globe, Star, Sparkles, ArrowRight } from "lucide-react";
+import { ArrowLeft, Calendar, CheckCircle2, Star, Sparkles, ArrowRight } from "lucide-react";
 import { getProject, getAllProjects } from "@/data/projects";
 import { SEO } from "@/components/SEO";
 
@@ -13,7 +13,7 @@ export function ProjectDetailPage() {
       <div className="min-h-screen flex items-center justify-center bg-neutral-950 text-white px-6">
         <div className="text-center">
           <h1 className="text-4xl font-bold mb-4">Progetto non trovato</h1>
-          <p className="text-neutral-400 mb-8">Il case study richiesto non esiste.</p>
+          <p className="text-neutral-400 mb-8">Il concept richiesto non esiste.</p>
           <Link to="/progetti" className="inline-flex items-center gap-2 text-violet-400 hover:text-violet-300">
             <ArrowLeft className="w-4 h-4" /> Torna ai progetti
           </Link>
@@ -40,7 +40,7 @@ export function ProjectDetailPage() {
         <div className="absolute inset-0 z-0">
           <img
             src={project.img}
-            alt={project.title}
+            alt={`Anteprima concept ${project.title}`} fetchPriority="high"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/50 to-transparent" />
@@ -56,11 +56,11 @@ export function ProjectDetailPage() {
           </nav>
 
           <div className="max-w-3xl">
-            <Tag className="inline-flex items-center gap-2 px-4 py-2 bg-neutral-900/80 border border-neutral-700 rounded-full backdrop-blur mb-4 text-sm">
+            <span className="inline-flex items-center gap-2 px-4 py-2 bg-neutral-900/80 border border-neutral-700 rounded-full backdrop-blur mb-4 text-sm">
               <Calendar className="w-4 h-4" /> {project.date}
               <span className="mx-1">·</span>
               <span>{project.tag}</span>
-            </Tag>
+            </span>
 
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6 leading-tight">
               {project.title}
@@ -70,28 +70,9 @@ export function ProjectDetailPage() {
               {project.desc}
             </p>
 
-            <div className="flex flex-wrap gap-3">
-              {project.link && (
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-white text-neutral-950 font-medium rounded-lg hover:bg-neutral-100 transition-colors"
-                >
-                  <Globe className="w-4 h-4" /> Visita il sito
-                </a>
-              )}
-              {project.github && (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 border border-neutral-700 text-neutral-300 font-medium rounded-lg hover:border-violet-500 hover:text-violet-400 transition-colors"
-                >
-                  <Github className="w-4 h-4" /> Codice sorgente
-                </a>
-              )}
-            </div>
+            <p className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-amber-300/40 bg-amber-400/10 text-amber-200 text-sm">
+              Concept dimostrativo
+            </p>
           </div>
         </div>
       </header>
@@ -139,7 +120,7 @@ export function ProjectDetailPage() {
           <aside className="space-y-8">
             <section className="bg-neutral-900/80 border border-neutral-700 rounded-2xl p-8 sticky top-24">
               <h3 className="text-xl font-bold mb-6 flex items-center gap-2">
-                <CheckCircle2 className="text-green-400" /> Risultati ottenuti
+                <CheckCircle2 className="text-green-400" /> Cosa dimostra
               </h3>
               <ul className="space-y-4">
                 {project.results.map((r, i) => (
@@ -168,13 +149,13 @@ export function ProjectDetailPage() {
         </div>
 
         {/* Navigation */}
-        <nav className="flex items-center justify-between pt-12 border-t border-neutral-800" aria-label="Project navigation">
+        <nav className="flex flex-wrap gap-4 items-center justify-between pt-12 border-t border-neutral-800" aria-label="Navigazione concept">
           {prevProject && (
             <Link
               to={`/progetti/${prevProject.slug}`}
               className="inline-flex items-center gap-2 px-6 py-3 border border-neutral-700 rounded-lg text-neutral-300 hover:border-violet-500 hover:text-violet-400 hover:bg-neutral-900/50 transition-all"
             >
-              <ArrowLeft /> Progetto precedente
+              <ArrowLeft /> Concept precedente
               <div className="text-right">
                 <span className="block text-xs text-neutral-500">{prevProject.tag}</span>
                 <span className="font-medium">{prevProject.title}</span>
@@ -186,7 +167,7 @@ export function ProjectDetailPage() {
             to="/progetti"
             className="inline-flex items-center gap-2 px-6 py-3 bg-white text-neutral-950 font-medium rounded-lg hover:bg-neutral-100 transition-colors"
           >
-            Tutti i progetti
+            Tutti i concept
           </Link>
 
           {nextProject && (
@@ -194,7 +175,7 @@ export function ProjectDetailPage() {
               to={`/progetti/${nextProject.slug}`}
               className="inline-flex items-center gap-2 px-6 py-3 border border-neutral-700 rounded-lg text-neutral-300 hover:border-violet-500 hover:text-violet-400 hover:bg-neutral-900/50 transition-all"
             >
-              Progetto successivo
+              Concept successivo
               <div className="text-left">
                 <span className="block text-xs text-neutral-500">{nextProject.tag}</span>
                 <span className="font-medium">{nextProject.title}</span>
@@ -209,12 +190,12 @@ export function ProjectDetailPage() {
       <section className="py-24 px-6 bg-neutral-900/50 border-t border-neutral-800">
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">
-            Hai un progetto simile in mente?
+            Vuoi qualcosa di simile per la tua attività?
           </h2>
           <p className="text-neutral-400 text-lg mb-8">
-            Parliamone. Ti rispondo entro 24 ore con un preventivo gratuito.
+            Parliamone: preventivo gratuito e senza impegno.
           </p>
-          <Link to="#contatti">
+          <Link to="/#contatti">
             <button className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-violet-600 to-cyan-500 text-white font-bold rounded-xl hover:from-violet-500 hover:to-cyan-400 transition-all shadow-lg shadow-violet-500/25">
               Richiedi preventivo <ArrowRight className="w-5 h-5" />
             </button>

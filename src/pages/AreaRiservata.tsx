@@ -53,12 +53,12 @@ export default function AreaRiservata() {
 
   return (
     <>
-      <SEO title="Area Riservata" description="La tua area clienti: monitora lo stato delle tue richieste di preventivo." path="/area-riservata" />
+      <SEO title="Area Riservata" description="La tua area clienti: monitora lo stato delle tue richieste di preventivo." path="/area-riservata" noIndex />
     <div className="min-h-screen bg-[#050510] text-white">
       <div className="max-w-4xl mx-auto px-6 py-12">
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div className="flex items-center gap-3">
-            <img src="/projects/logo.png" alt="" className="w-12 h-12" />
+            <img src="/projects/logo.webp" alt="" className="w-12 h-12" />
             <div>
               <h1 className="text-2xl font-bold">Area riservata</h1>
               <p className="text-sm text-white/50">{user?.email}</p>

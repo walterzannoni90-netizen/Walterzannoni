@@ -11,7 +11,6 @@ import {
   BrainCircuit,
   Rocket,
   Globe,
-  Smartphone,
   ArrowRight,
   LogOut,
   Mail,
@@ -25,6 +24,12 @@ import {
   Loader2,
   CheckCircle2,
   UserRound,
+  ShieldCheck,
+  Palmtree,
+  MessagesSquare,
+  PenTool,
+  Code2,
+  LifeBuoy,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -45,9 +50,9 @@ const services = [
     desc: "Chatbot, assistenti intelligenti e automazioni con l'intelligenza artificiale integrate nel tuo business.",
   },
   {
-    icon: Smartphone,
-    title: "App Mobile",
-    desc: "Esperienze mobile fluide e native-like, dal prototipo alla pubblicazione.",
+    icon: ShieldCheck,
+    title: "Cybersecurity",
+    desc: "Account, accessi e dati protetti con buone pratiche concrete, senza complicare la vita a chi usa il prodotto.",
   },
 ];
 
@@ -66,6 +71,7 @@ function Navbar() {
     { href: "#home", label: "Home" },
     { href: "#servizi", label: "Servizi" },
     { href: "#chi-sono", label: "Chi sono" },
+    { href: "#divin", label: "Divin" },
     { href: "#progetti", label: "Progetti" },
     { href: "#prezzi", label: "Prezzi" },
     { href: "#contatti", label: "Contatti" },
@@ -81,7 +87,7 @@ function Navbar() {
     >
       <nav className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
         <a href="#home" className="flex items-center gap-2.5 text-white font-bold text-lg tracking-tight">
-          <img src="/projects/logo.png" alt="Logo Walter Zannoni" className="w-10 h-10 drop-shadow-[0_0_12px_rgba(139,92,246,0.6)]" />
+          <img src="/projects/logo.webp" alt="Logo Walter Zannoni" className="w-10 h-10 drop-shadow-[0_0_12px_rgba(139,92,246,0.6)]" />
           Walter<span className="text-violet-400">Zannoni</span>
         </a>
 
@@ -184,27 +190,28 @@ function Hero() {
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
       <img
-        src="/projects/hero.png"
+        src="/projects/hero.webp"
         alt=""
+        fetchPriority="high"
         className="absolute inset-0 w-full h-full object-cover"
       />
       <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-[#050510]" />
       <div className="relative max-w-7xl mx-auto px-6 py-32 text-center w-full">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-violet-400/40 bg-violet-500/10 text-violet-300 text-sm mb-8">
-          <Rocket className="w-4 h-4" /> Web Developer & AI Specialist
+          <Rocket className="w-4 h-4" /> Imprenditore Tech · Napoli
         </div>
         <h1 className="text-5xl md:text-7xl font-extrabold text-white leading-tight tracking-tight">
-          Creo <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-cyan-300 bg-clip-text text-transparent">web app</span>,
-          <br className="hidden md:block" /> siti spettacolari e AI
+          Costruisco <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-cyan-300 bg-clip-text text-transparent">prodotti digitali</span>
+          <br className="hidden md:block" /> che lavorano per te
         </h1>
         <p className="mt-6 text-lg md:text-xl text-white/60 max-w-2xl mx-auto">
-          Sono Walter Zannoni: trasformo idee in prodotti digitali — siti,
-          applicazioni, database e soluzioni basate sull'intelligenza artificiale.
+          Sono Walter Zannoni, imprenditore tech a Napoli: siti, web app, AI e cybersecurity.
+          E sto aprendo Divin, il mio bar lido a Ostia.
         </p>
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
           <a href="#progetti">
             <Button size="lg" className="bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white border-0 px-8">
-              Guarda i progetti <ArrowRight className="w-4 h-4 ml-2" />
+              Vedi i concept <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
           </a>
           <a href="#contatti">
@@ -220,7 +227,7 @@ function Hero() {
 
 function Services() {
   return (
-    <section id="servizi" className="py-24 bg-[#050510]">
+    <section id="servizi" className="py-24 scroll-mt-16 bg-[#050510]">
       <div className="max-w-7xl mx-auto px-6">
         <p className="text-violet-400 text-sm font-semibold tracking-widest uppercase text-center">Cosa faccio</p>
         <h2 className="text-3xl md:text-5xl font-bold text-white text-center mt-3">
@@ -248,7 +255,7 @@ function Services() {
 const plans = [
   {
     name: "Sito Vetrina",
-    price: "€499",
+    price: "499 €",
     unit: "una tantum",
     desc: "Perfetto per presentarti al mondo con stile.",
     features: [
@@ -256,14 +263,14 @@ const plans = [
       "Responsive: perfetto su ogni dispositivo",
       "SEO di base e velocità ottimizzata",
       "Modulo contatti e social integrati",
-      "Consegna in 7 giorni",
+      "Tempi concordati prima di partire",
     ],
     highlight: false,
     cta: "Inizia da qui",
   },
   {
     name: "Web App / E-commerce",
-    price: "EUR 1.499",
+    price: "1.499 €",
     unit: "una tantum",
     desc: "La scelta giusta per vendere e gestire tutto online.",
     features: [
@@ -272,14 +279,14 @@ const plans = [
       "Area riservata con login e registrazione",
       "Catalogo prodotti e gestione ordini",
       "Dashboard amministrativa",
-      "Consegna in 3 settimane",
+      "Tempi e fasi concordati insieme",
     ],
     highlight: true,
-    cta: "Il più scelto",
+    cta: "Richiedi preventivo",
   },
   {
     name: "Soluzione AI",
-    price: "EUR 2.999",
+    price: "2.999 €",
     unit: "una tantum",
     desc: "Per chi vuole il futuro, oggi.",
     features: [
@@ -288,7 +295,7 @@ const plans = [
       "Automazioni intelligenti sui tuoi processi",
       "Integrazione con i tuoi strumenti",
       "Addestramento sui tuoi dati",
-      "Supporto prioritario 12 mesi",
+      "Supporto concordato nel preventivo",
     ],
     highlight: false,
     cta: "Vai oltre",
@@ -313,7 +320,7 @@ function Pricing() {
         setDbPlans(
           data.map((p) => ({
             name: p.name as string,
-            price: `EUR ${Number(p.price_from).toLocaleString("it-IT")}`,
+            price: `${Number(p.price_from).toLocaleString("it-IT")} €`,
             unit: (p.unit as string) ?? "una tantum",
             desc: (p.description as string) ?? "",
             features: (p.features as string[]) ?? [],
@@ -332,11 +339,11 @@ function Pricing() {
   const allPlans = dbPlans ?? plans;
 
   return (
-    <section id="prezzi" className="py-24 bg-[#08081a] relative overflow-hidden">
+    <section id="prezzi" className="py-24 scroll-mt-16 bg-[#08081a] relative overflow-hidden">
       <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[130px] pointer-events-none" />
       <div className="relative max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-center gap-2 text-cyan-300 text-sm font-semibold tracking-widest uppercase">
-          <Sparkles className="w-4 h-4" /> Prezzi chiari, zero sorprese
+          <Sparkles className="w-4 h-4" /> Prezzi di partenza chiari
         </div>
         <h2 className="text-3xl md:text-5xl font-bold text-white text-center mt-3">
           Scegli il tuo prodotto
@@ -367,7 +374,7 @@ function Pricing() {
             >
               {pl.highlight && (
                 <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 text-xs font-bold px-4 py-1.5 rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 text-white whitespace-nowrap">
-                  PIÙ RICHIESTO
+                  CONSIGLIATO
                 </span>
               )}
               <h3 className="text-xl font-bold text-white">{pl.name}</h3>
@@ -410,11 +417,11 @@ function Pricing() {
 
 function About() {
   return (
-    <section id="chi-sono" className="py-24 bg-[#08081a]">
+    <section id="chi-sono" className="py-24 scroll-mt-16 bg-[#08081a]">
       <div className="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
         <div className="shrink-0">
           <img
-            src="/projects/logo.png"
+            src="/projects/logo.webp"
             alt="Logo Walter Zannoni"
             className="w-48 h-48 md:w-64 md:h-64 drop-shadow-[0_0_40px_rgba(139,92,246,0.5)]"
           />
@@ -425,26 +432,27 @@ function About() {
             Ciao, sono Walter 👋
           </h2>
           <p className="text-white/60 mt-5 text-lg leading-relaxed">
-            Ingegnere informatico con la passione per il web e l'intelligenza artificiale.
-            Da anni trasformo idee in prodotti digitali: siti che si fanno notare,
-            web app che risolvono problemi veri e soluzioni AI che fanno risparmiare tempo.
+            Imprenditore tech di Napoli. Costruisco siti, web app e soluzioni AI
+            e mi occupo di cybersecurity: mi piace trasformare un’idea in qualcosa
+            di concreto, veloce e semplice da usare.
           </p>
           <p className="text-white/60 mt-4 text-lg leading-relaxed">
-            Lavoro da freelance, quindi parli sempre direttamente con me — niente agenzie,
-            niente intermediari, niente sorprese. E il pinguino qui accanto? È il mio socio. 🐧
+            Parli sempre direttamente con me, dall’idea alla pubblicazione:
+            niente giri di parole, niente promesse impossibili. E il pinguino
+            qui accanto? È il mio socio. 🐧
           </p>
           <div className="flex gap-8 mt-8">
             <div>
-              <p className="text-3xl font-extrabold text-transparent bg-gradient-to-r from-violet-300 to-cyan-300 bg-clip-text">20+</p>
-              <p className="text-sm text-white/50 mt-1">Progetti consegnati</p>
+              <p className="text-3xl font-extrabold text-transparent bg-gradient-to-r from-violet-300 to-cyan-300 bg-clip-text">Napoli</p>
+              <p className="text-sm text-white/50 mt-1">Base operativa</p>
             </div>
             <div>
-              <p className="text-3xl font-extrabold text-transparent bg-gradient-to-r from-violet-300 to-cyan-300 bg-clip-text">100%</p>
-              <p className="text-sm text-white/50 mt-1">Clienti soddisfatti</p>
+              <p className="text-3xl font-extrabold text-transparent bg-gradient-to-r from-violet-300 to-cyan-300 bg-clip-text">AI · Web</p>
+              <p className="text-sm text-white/50 mt-1">Cybersecurity inclusa</p>
             </div>
             <div>
-              <p className="text-3xl font-extrabold text-transparent bg-gradient-to-r from-violet-300 to-cyan-300 bg-clip-text">24h</p>
-              <p className="text-sm text-white/50 mt-1">Tempo di risposta</p>
+              <p className="text-3xl font-extrabold text-transparent bg-gradient-to-r from-violet-300 to-cyan-300 bg-clip-text">Divin</p>
+              <p className="text-sm text-white/50 mt-1">Bar lido a Ostia, in apertura</p>
             </div>
           </div>
         </div>
@@ -453,47 +461,57 @@ function About() {
   );
 }
 
-const testimonials = [
-  {
-    name: "Marco R.",
-    role: "Titolare, Ristorante Da Marco",
-    text: "Walter mi ha fatto il sito con le prenotazioni online in una settimana. I clienti ora prenotano da soli e io ho smesso di perdere telefonate.",
-  },
-  {
-    name: "Giulia T.",
-    role: "Fotografa freelance",
-    text: "Il mio portfolio è esattamente come lo volevo: elegante e velocissimo. Mi ha già portato due clienti nuovi dal sito. Super consigliato.",
-  },
-  {
-    name: "Alessandro B.",
-    role: "Founder, startup e-commerce",
-    text: "Avevo preventivi da agenzie da 5.000EUR . Walter ha fatto lo stesso lavoro, meglio, a meno della metà. Comunicazione diretta e zero giri di parole.",
-  },
+const steps = [
+  { icon: MessagesSquare, title: "1. Parliamone", desc: "Mi racconti l’idea o il problema. Ti dico con onestà se e come posso aiutarti." },
+  { icon: PenTool, title: "2. Proposta chiara", desc: "Preventivo gratuito con cosa include, tempi indicativi e prezzo di partenza, senza sorprese." },
+  { icon: Code2, title: "3. Costruzione", desc: "Sviluppo a tappe verificabili: vedi il prodotto crescere e dai feedback strada facendo." },
+  { icon: LifeBuoy, title: "4. Pubblicazione e supporto", desc: "Mettiamo online, controlliamo che tutto funzioni e restiamo in contatto per le evoluzioni." },
 ];
 
-function Testimonials() {
+function Process() {
   return (
     <section className="py-24 bg-[#050510]">
       <div className="max-w-7xl mx-auto px-6">
-        <p className="text-violet-400 text-sm font-semibold tracking-widest uppercase text-center">Dicono di me</p>
+        <p className="text-violet-400 text-sm font-semibold tracking-widest uppercase text-center">Come lavoro</p>
         <h2 className="text-3xl md:text-5xl font-bold text-white text-center mt-3">
-          Clienti che tornano, non solo clienti
+          Diretto, chiaro, senza intermediari
         </h2>
-        <div className="grid md:grid-cols-3 gap-8 mt-14">
-          {testimonials.map((t) => (
-            <figure
-              key={t.name}
-              className="rounded-2xl border border-white/10 bg-white/[0.03] p-7 hover:border-violet-400/40 transition-colors"
-            >
-              <div className="text-violet-300 text-4xl leading-none">"</div>
-              <blockquote className="text-white/70 leading-relaxed mt-2">{t.text}</blockquote>
-              <figcaption className="mt-5">
-                <p className="text-white font-semibold">{t.name}</p>
-                <p className="text-sm text-white/45">{t.role}</p>
-              </figcaption>
-            </figure>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-14">
+          {steps.map((st) => (
+            <div key={st.title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 hover:border-violet-400/40 transition-colors">
+              <st.icon className="w-7 h-7 text-cyan-300" aria-hidden="true" />
+              <h3 className="text-lg font-semibold text-white mt-4">{st.title}</h3>
+              <p className="text-sm text-white/55 mt-2 leading-relaxed">{st.desc}</p>
+            </div>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+function Divin() {
+  return (
+    <section id="divin" className="py-24 bg-[#08081a] relative overflow-hidden scroll-mt-20">
+      <div className="absolute -bottom-40 right-0 w-[500px] h-[500px] bg-amber-500/10 rounded-full blur-[130px] pointer-events-none" />
+      <div className="relative max-w-5xl mx-auto px-6 text-center">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-300/40 bg-amber-400/10 text-amber-200 text-sm">
+          <Palmtree className="w-4 h-4" aria-hidden="true" /> In apertura a Ostia
+        </div>
+        <h2 className="text-4xl md:text-6xl font-extrabold text-white mt-6">
+          🏖️ Divin <span className="bg-gradient-to-r from-amber-300 to-rose-300 bg-clip-text text-transparent">Bar Lido</span>
+        </h2>
+        <p className="text-white/60 mt-6 text-lg leading-relaxed max-w-2xl mx-auto">
+          Non solo digitale: sono il founder di Divin, il bar lido che sto aprendo a Ostia.
+          Stessa filosofia del mio lavoro tech — costruire qualcosa di reale, curato nei
+          dettagli e pensato per le persone.
+        </p>
+        <p className="text-white/45 mt-4">Seguimi su Instagram per gli aggiornamenti sull’apertura.</p>
+        <a href="https://www.instagram.com/walterzannoni" target="_blank" rel="noreferrer" className="inline-block mt-8">
+          <Button size="lg" variant="outline" className="border-amber-300/40 text-amber-100 hover:bg-amber-400/10 bg-transparent px-8">
+            <Instagram className="w-4 h-4 mr-2" /> @walterzannoni
+          </Button>
+        </a>
       </div>
     </section>
   );
@@ -527,7 +545,7 @@ function Contact() {
   }
 
   return (
-    <section id="contatti" className="py-24 bg-[#050510] relative overflow-hidden">
+    <section id="contatti" className="py-24 scroll-mt-16 bg-[#050510] relative overflow-hidden">
       <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-violet-600/20 rounded-full blur-[120px] pointer-events-none" />
       <div className="relative max-w-3xl mx-auto px-6">
         <h2 className="text-3xl md:text-5xl font-bold text-white text-center">
@@ -535,16 +553,16 @@ function Contact() {
         </h2>
         <p className="text-white/55 mt-5 text-lg text-center">
           {isAuthenticated
-            ? `Ciao ${user?.name ?? ""}! Compila il modulo: ti rispondo entro 24 ore con un preventivo gratuito.`
-            : "Compila il modulo: ti rispondo entro 24 ore con un preventivo gratuito e senza impegno."}
+            ? `Ciao ${user?.name ?? ""}! Compila il modulo: ti rispondo con un preventivo gratuito.`
+            : "Compila il modulo: ti rispondo con un preventivo gratuito e senza impegno."}
         </p>
 
         {sent ? (
-          <div className="mt-10 rounded-3xl border border-emerald-500/40 bg-emerald-500/10 p-8 text-center">
+          <div role="status" className="mt-10 rounded-3xl border border-emerald-500/40 bg-emerald-500/10 p-8 text-center">
             <CheckCircle2 className="w-12 h-12 text-emerald-400 mx-auto" />
             <h3 className="text-xl font-bold text-white mt-4">Richiesta inviata! 🎉</h3>
             <p className="text-white/60 mt-2">
-              Grazie {form.name}! Ti rispondo entro 24 ore all'indirizzo {form.email}.
+              Grazie {form.name}! Ti rispondo all'indirizzo {form.email}.
             </p>
           </div>
         ) : (
@@ -554,6 +572,8 @@ function Contact() {
           >
             <div className="grid sm:grid-cols-2 gap-4">
               <Input
+                aria-label="Il tuo nome"
+                autoComplete="name"
                 placeholder="Il tuo nome"
                 required
                 value={form.name}
@@ -561,6 +581,8 @@ function Contact() {
                 className="bg-white/5 border-white/15 text-white placeholder:text-white/40"
               />
               <Input
+                aria-label="La tua email"
+                autoComplete="email"
                 type="email"
                 placeholder="La tua email"
                 required
@@ -570,6 +592,7 @@ function Contact() {
               />
             </div>
             <select
+              aria-label="Tipo di progetto"
               value={form.plan}
               onChange={(e) => setForm({ ...form, plan: e.target.value })}
               className="w-full rounded-md border border-white/15 bg-white/5 text-white px-3 py-2 text-sm [&>option]:bg-[#0a0a1a]"
@@ -582,6 +605,7 @@ function Contact() {
               <option value="Altro">Altro / non lo so ancora</option>
             </select>
             <Textarea
+              aria-label="Raccontami la tua idea"
               placeholder="Raccontami la tua idea in poche righe..."
               required
               rows={5}
@@ -590,7 +614,7 @@ function Contact() {
               className="bg-white/5 border-white/15 text-white placeholder:text-white/40"
             />
             {error && (
-              <p className="text-sm text-red-400 bg-red-500/10 border border-red-500/30 rounded-lg px-3 py-2">
+              <p role="alert" className="text-sm text-red-300 bg-red-500/10 border border-red-500/30 rounded-lg px-3 py-2">
                 {error}
               </p>
             )}
@@ -627,10 +651,10 @@ function Footer() {
     <footer className="border-t border-white/10 bg-[#050510] py-8">
       <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-3 text-sm text-white/40">
         <span className="flex items-center gap-2">
-          <img src="/projects/logo.png" alt="" className="w-6 h-6" />
-          © {new Date().getFullYear()} Walter Zannoni — Web & AI Developer
+          <img src="/projects/logo.webp" alt="" className="w-6 h-6" />
+          © {new Date().getFullYear()} Walter Zannoni — Imprenditore Tech · Napoli
         </span>
-        <span>Fatto con React, TypeScript e un tocco di AI</span>
+        <span>AI · Cybersecurity · Web — e Divin, in apertura a Ostia 🏖️</span>
       </div>
     </footer>
   );
@@ -638,10 +662,11 @@ function Footer() {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#050510] text-white scroll-smooth">
+    <div className="min-h-screen bg-[#050510] text-white">
+      <a href="#servizi" className="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:bg-violet-600 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:m-3">Salta al contenuto</a>
       <SEO
-        title="Home"
-        description="Sviluppatore web e specialista AI. Trasformo idee in prodotti digitali: siti, web app, database e soluzioni AI."
+        title="Walter Zannoni"
+        description="Walter Zannoni, imprenditore tech a Napoli: siti, web app, AI e cybersecurity. Founder di Divin, bar lido in apertura a Ostia."
         path="/"
       />
       <Navbar />
@@ -649,7 +674,8 @@ export default function Home() {
       <Services />
       <About />
       <ProjectsList />
-      <Testimonials />
+      <Process />
+      <Divin />
       <Pricing />
       <Contact />
       <Footer />

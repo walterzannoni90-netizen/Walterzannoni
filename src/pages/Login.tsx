@@ -66,10 +66,10 @@ export default function Login() {
 
   return (
     <>
-      <SEO title={mode === "login" ? "Accedi" : "Registrati"} description="Accedi alla tua area riservata o crea un account gratuito per gestire le tue richieste di preventivo." path="/login" />
+      <SEO title={mode === "login" ? "Accedi" : "Registrati"} description="Accedi alla tua area riservata o crea un account gratuito per gestire le tue richieste di preventivo." path="/login" noIndex />
     <div className="min-h-screen bg-[#050510] relative flex items-center justify-center px-6 overflow-hidden">
       <img
-        src="/projects/hero.png"
+        src="/projects/hero.webp"
         alt=""
         className="absolute inset-0 w-full h-full object-cover opacity-40"
       />
@@ -79,7 +79,7 @@ export default function Login() {
         <div className="rounded-3xl border border-white/10 bg-black/50 backdrop-blur-2xl p-8 shadow-2xl">
           <div className="flex flex-col items-center text-center">
             <img
-              src="/projects/logo.png"
+              src="/projects/logo.webp"
               alt="Logo Walter Zannoni"
               className="w-20 h-20 mb-5 drop-shadow-[0_0_20px_rgba(139,92,246,0.7)]"
             />

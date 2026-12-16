@@ -6,7 +6,7 @@ import { Home } from "lucide-react";
 export default function NotFound() {
   return (
     <div className="min-h-screen bg-[#050510] flex items-center justify-center px-6">
-      <SEO title="Pagina non trovata" description="La pagina che cerchi non esiste." />
+      <SEO title="Pagina non trovata" description="La pagina che cerchi non esiste." noIndex />
       <div className="text-center max-w-sm">
         <h1 className="text-8xl font-extrabold bg-gradient-to-r from-violet-400 to-cyan-300 bg-clip-text text-transparent">
           404
