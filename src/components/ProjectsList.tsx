@@ -12,9 +12,11 @@ const projects = getAllProjects().map(p => ({
   date: p.date,
 }));
 
+const spot=(e:React.MouseEvent<HTMLElement>)=>{const el=e.currentTarget,r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.setProperty("--mx",`${e.clientX-r.left}px`);el.style.setProperty("--my",`${e.clientY-r.top}px`);el.style.setProperty("--ry",`${x*9}deg`);el.style.setProperty("--rx",`${y*-7}deg`);};
+const untilt=(e:React.MouseEvent<HTMLElement>)=>{e.currentTarget.style.setProperty("--rx","0deg");e.currentTarget.style.setProperty("--ry","0deg");};
 export function ProjectsList({ standalone = false }: { standalone?: boolean }) {
   return (
-    <section id="progetti" className={`py-24 px-6 bg-neutral-950/50 scroll-mt-16 text-white ${standalone ? "min-h-screen" : ""}`}>
+    <section id="progetti" className={`section-line py-24 px-6 bg-neutral-950/50 scroll-mt-16 text-white ${standalone ? "min-h-screen" : ""}`}>
       <SEO title="Progetti" description="Concept e prototipi di Walter Zannoni: web app, e-commerce, piattaforme AI, mobile e siti web." path="/progetti" />
       <div className="max-w-7xl mx-auto">
         <header className="text-center mb-16">
@@ -31,14 +33,14 @@ export function ProjectsList({ standalone = false }: { standalone?: boolean }) {
           {projects.map((p) => (
             <article
               key={p.slug}
-              className="group relative glass spotlight rounded-[1.75rem] overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:border-violet-400/60 hover:shadow-[0_28px_70px_rgba(139,92,246,0.28)]"
+              data-stagger onMouseMove={spot} onMouseLeave={untilt} className="group relative glass spotlight tilt rounded-[1.75rem] overflow-hidden duration-500 hover:border-violet-400/60 hover:shadow-[0_28px_70px_rgba(139,92,246,0.28)]"
             >
               <Link to={`/progetti/${p.slug}`} className="block">
                 <div className="aspect-video relative overflow-hidden">
                   <img
                     src={p.img}
                     alt={`Anteprima concept ${p.title}`}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 group-hover:rotate-1"
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-transparent to-transparent" />
