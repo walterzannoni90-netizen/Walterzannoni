@@ -193,14 +193,16 @@ function Hero() {
         src="/projects/hero.webp"
         alt=""
         fetchPriority="high"
-        className="absolute inset-0 w-full h-full object-cover"
+        className="absolute inset-0 w-full h-full object-cover hero-zoom"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-[#050510]" />
-      <div className="relative max-w-7xl mx-auto px-6 py-32 text-center w-full">
+      <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-[#12082e]/60 to-[#050510]" />
+      <div className="absolute -top-32 left-1/4 w-96 h-96 bg-violet-600/30 rounded-full blur-[120px] pointer-events-none float-slow" aria-hidden="true" />
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-cyan-500/20 rounded-full blur-[120px] pointer-events-none float-slow" aria-hidden="true" />
+      <div className="relative max-w-7xl mx-auto px-5 sm:px-6 pt-36 pb-28 md:py-40 text-center w-full fade-up">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-violet-400/40 bg-violet-500/10 text-violet-300 text-sm mb-8">
           <Rocket className="w-4 h-4" /> Imprenditore Tech · Napoli
         </div>
-        <h1 className="text-5xl md:text-7xl font-extrabold text-white leading-tight tracking-tight">
+        <h1 className="text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-8xl font-extrabold text-white leading-tight tracking-tight">
           Costruisco <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-cyan-300 bg-clip-text text-transparent">prodotti digitali</span>
           <br className="hidden md:block" /> che lavorano per te
         </h1>
@@ -208,18 +210,22 @@ function Hero() {
           Sono Walter Zannoni, imprenditore tech a Napoli: siti, web app, AI e cybersecurity.
           E sto aprendo Divin, il mio bar lido a Ostia.
         </p>
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 max-w-sm sm:max-w-none mx-auto">
           <a href="#progetti">
-            <Button size="lg" className="bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white border-0 px-8">
+            <Button size="lg" className="w-full sm:w-auto bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white border-0 px-8 shadow-[0_10px_40px_rgba(124,58,237,0.45)]">
               Vedi i concept <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
           </a>
           <a href="#contatti">
-            <Button size="lg" variant="outline" className="border-white/25 text-white hover:bg-white/10 bg-transparent px-8">
+            <Button size="lg" variant="outline" className="w-full sm:w-auto border-white/25 text-white hover:bg-white/10 bg-white/5 backdrop-blur px-8">
               Lavoriamo insieme
             </Button>
           </a>
         </div>
+        <div className="mt-12 flex flex-wrap justify-center gap-2.5 text-xs sm:text-sm text-white/70">
+          {["Siti & Web App","Soluzioni AI","Cybersecurity","Napoli · tutta Italia"].map(c=>(<span key={c} className="px-3.5 py-1.5 rounded-full border border-white/15 bg-white/5 backdrop-blur">{c}</span>))}
+        </div>
+        <a href="#servizi" aria-label="Scorri ai servizi" className="mt-14 inline-flex flex-col items-center gap-1 text-white/40 hover:text-white/80 transition-colors text-xs tracking-widest uppercase">Scorri<span className="bounce-soft text-base">↓</span></a>
       </div>
     </section>
   );
@@ -237,7 +243,7 @@ function Services() {
           {services.map((s) => (
             <div
               key={s.title}
-              className="group rounded-2xl border border-white/10 bg-white/[0.03] p-6 hover:border-violet-400/50 hover:bg-white/[0.06] transition-all duration-300"
+              className="group rounded-2xl border border-white/10 bg-white/[0.03] p-6 hover:border-violet-400/50 hover:bg-white/[0.06] hover:-translate-y-1.5 hover:shadow-[0_16px_40px_rgba(124,58,237,0.18)] transition-all duration-300"
             >
               <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500/20 to-cyan-400/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                 <s.icon className="w-6 h-6 text-violet-300" />
@@ -304,8 +310,6 @@ const plans = [
 
 function Pricing() {
   const [dbPlans, setDbPlans] = useState<typeof plans | null>(null);
-  const [pricingLoading, setPricingLoading] = useState(true);
-  const [pricingError, setPricingError] = useState<string | null>(null);
 
   useEffect(() => {
     (async () => {
@@ -314,9 +318,7 @@ function Pricing() {
         .select("name, description, price_from, unit, features, highlight")
         .eq("published", true)
         .order("sort_order");
-      if (error) {
-        setPricingError("Impossibile caricare i prezzi. Riprova più tardi.");
-      } else if (data && data.length > 0) {
+      if (!error && data && data.length > 0) {
         setDbPlans(
           data.map((p) => ({
             name: p.name as string,
@@ -329,11 +331,7 @@ function Pricing() {
           }))
         );
       }
-      setPricingLoading(false);
-    })().catch(() => {
-      setPricingError("Errore di connessione. Riprova più tardi.");
-      setPricingLoading(false);
-    });
+    })().catch(() => { /* prezzi locali sempre visibili */ });
   }, []);
 
   const allPlans = dbPlans ?? plans;
@@ -351,24 +349,13 @@ function Pricing() {
         <p className="text-white/50 text-center mt-4 max-w-xl mx-auto">
           Ogni progetto è unico: questi sono i prezzi di partenza. Contattami per un preventivo su misura, sempre gratuito.
         </p>
-        {pricingLoading ? (
-          <div className="flex justify-center py-20">
-            <Loader2 className="w-8 h-8 text-violet-400 animate-spin" />
-          </div>
-        ) : pricingError ? (
-          <div className="text-center py-20">
-            <p className="text-red-400 bg-red-500/10 border border-red-500/30 rounded-lg px-4 py-3 inline-block">
-              {pricingError}
-            </p>
-          </div>
-        ) : (
-        <div className="grid md:grid-cols-3 gap-8 mt-14 items-stretch">
+        <div className="grid md:grid-cols-3 gap-6 lg:gap-8 mt-14 items-stretch max-w-md md:max-w-none mx-auto">
           {allPlans.map((pl) => (
             <div
               key={pl.name}
-              className={`relative rounded-3xl p-8 flex flex-col border transition-all duration-300 hover:-translate-y-1 ${
+              className={`relative rounded-3xl p-8 flex flex-col border transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_60px_rgba(0,0,0,0.45)] ${
                 pl.highlight
-                  ? "border-violet-400/60 bg-gradient-to-b from-violet-600/20 to-cyan-500/10 shadow-[0_0_50px_rgba(139,92,246,0.25)]"
+                  ? "border-violet-400/70 bg-gradient-to-b from-violet-600/25 to-cyan-500/10 shadow-[0_0_60px_rgba(139,92,246,0.35)] md:-my-4 md:py-12"
                   : "border-white/10 bg-white/[0.03] hover:border-white/25"
               }`}
             >
@@ -381,7 +368,7 @@ function Pricing() {
               <p className="text-sm text-white/50 mt-1">{pl.desc}</p>
               <div className="mt-6 flex items-end gap-2">
                 <span className="text-sm text-white/50 mb-1.5">da</span>
-                <span className="text-5xl font-extrabold text-transparent bg-gradient-to-r from-violet-300 to-cyan-300 bg-clip-text">
+                <span className="text-5xl lg:text-6xl font-extrabold text-transparent bg-gradient-to-r from-violet-300 to-cyan-300 bg-clip-text">
                   {pl.price}
                 </span>
                 <span className="text-sm text-white/40 mb-1.5">{pl.unit}</span>
@@ -409,7 +396,7 @@ function Pricing() {
             </div>
           ))}
         </div>
-        )}
+        <p className="text-center text-white/40 text-sm mt-8">Prezzi di partenza, IVA esclusa se applicabile · preventivo gratuito e senza impegno</p>
       </div>
     </section>
   );
@@ -492,17 +479,17 @@ function Process() {
 
 function Divin() {
   return (
-    <section id="divin" className="py-24 bg-[#08081a] relative overflow-hidden scroll-mt-20">
+    <section id="divin" className="py-16 md:py-20 bg-[#08081a] relative overflow-hidden scroll-mt-20">
       <div className="absolute -bottom-40 right-0 w-[500px] h-[500px] bg-amber-500/10 rounded-full blur-[130px] pointer-events-none" />
       <div className="relative max-w-5xl mx-auto px-6 text-center">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-300/40 bg-amber-400/10 text-amber-200 text-sm">
           <Palmtree className="w-4 h-4" aria-hidden="true" /> In apertura a Ostia
         </div>
-        <h2 className="text-4xl md:text-6xl font-extrabold text-white mt-6">
+        <h2 className="text-3xl md:text-5xl font-extrabold text-white mt-6">
           🏖️ Divin <span className="bg-gradient-to-r from-amber-300 to-rose-300 bg-clip-text text-transparent">Bar Lido</span>
         </h2>
         <p className="text-white/60 mt-6 text-lg leading-relaxed max-w-2xl mx-auto">
-          Non solo digitale: sono il founder di Divin, il bar lido che sto aprendo a Ostia.
+          Il mio secondo lavoro: sono il founder di Divin, il bar lido che sto aprendo a Ostia.
           Stessa filosofia del mio lavoro tech — costruire qualcosa di reale, curato nei
           dettagli e pensato per le persone.
         </p>
