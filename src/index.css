@@ -83,3 +83,12 @@
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   }
 }
+
+@keyframes heroZoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes floatSlow { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+@keyframes bounceSoft { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+.hero-zoom { animation: heroZoom 2.4s ease-out both; }
+.fade-up { animation: fadeUp .9s ease-out both; }
+.float-slow { animation: floatSlow 7s ease-in-out infinite; }
+.bounce-soft { animation: bounceSoft 1.8s ease-in-out infinite; }
