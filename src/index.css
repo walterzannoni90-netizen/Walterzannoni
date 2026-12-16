@@ -148,3 +148,14 @@
 .group:hover .icon-pop{transform:scale(1.18) rotate(-6deg)}
 @media (hover:none){.tilt:hover{transform:none}.hero-img,.hero-content,.hero-orb{transform:none}}
 @media (prefers-reduced-motion:reduce){.float-chip,.pulse-ring,.glow-border::after,.section-line::before{animation:none}.reveal-item{opacity:1;transform:none}.hero-img,.hero-content,.hero-orb{transform:none}.btn-shine::after{display:none}}
+
+/* Effetti speciali */
+.cursor-glow{position:fixed;top:0;left:0;width:640px;height:640px;border-radius:50%;pointer-events:none;z-index:40;opacity:0;transition:opacity .6s;background:radial-gradient(circle,rgba(139,92,246,.16),rgba(34,211,238,.07) 42%,transparent 68%);mix-blend-mode:screen;will-change:transform}
+.noise-overlay{position:fixed;inset:0;z-index:45;pointer-events:none;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.magnetic-wrap{display:inline-block;transition:transform .45s cubic-bezier(.22,1,.36,1);will-change:transform}
+.gradient-border{position:relative}
+.gradient-border::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(120deg,#7c3aed,#e879f9,#22d3ee,#7c3aed);background-size:300% 300%;animation:meshMove 6s ease infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.85}
+.scroll-progress{box-shadow:0 0 14px rgba(167,139,250,.85)}
+.split-word{display:inline-block;animation:fadeUp .9s cubic-bezier(.22,1,.36,1) both}
+@media (hover:none){.cursor-glow{display:none}}
+@media (prefers-reduced-motion:reduce){.cursor-glow,.noise-overlay{display:none}.gradient-border::before,.split-word{animation:none}.magnetic-wrap{transition:none}}
