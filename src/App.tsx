@@ -4,6 +4,7 @@ import Home from './pages/Home'
 const Login = lazy(() => import("./pages/Login"))
 const AreaRiservata = lazy(() => import("./pages/AreaRiservata"))
 const NotFound = lazy(() => import("./pages/NotFound"))
+const Privacy = lazy(() => import("./pages/Privacy"))
 const ProjectDetailPage = lazy(() => import("./pages/ProjectDetail").then(m => ({ default: m.ProjectDetailPage })))
 import { ProjectsList } from "./components/ProjectsList"
 
@@ -38,6 +39,7 @@ export default function App() {
         <Route path="/area-riservata" element={<AreaRiservata />} />
         <Route path="/progetti" element={<ProjectsList standalone />} />
         <Route path="/progetti/:slug" element={<ProjectDetailPage />} />
+        <Route path="/privacy" element={<Privacy />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       </Suspense>
