@@ -6,6 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/lib/supabase";
 import { SEO } from "@/components/SEO";
 import { ProjectsList } from "@/components/ProjectsList";
+import { ParticleCanvas, CursorGlow, ScrambleText, Magnetic } from "@/components/effects";
 import {
   Database,
   BrainCircuit,
@@ -205,7 +206,7 @@ function Hero() {
         fetchPriority="high"
         className="absolute inset-0 w-full h-full object-cover hero-img"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-[#12082e]/45 to-[#050510]" /><div className="absolute inset-0 grid-bg" aria-hidden="true" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-[#12082e]/45 to-[#050510]" /><div className="absolute inset-0 grid-bg" aria-hidden="true" /><ParticleCanvas className="absolute inset-0 w-full h-full" />
       <div className="absolute -top-32 left-1/4 w-96 h-96 bg-violet-600/40 rounded-full blur-[120px] pointer-events-none aurora hero-orb" aria-hidden="true" />
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-fuchsia-500/30 rounded-full blur-[120px] pointer-events-none aurora hero-orb" aria-hidden="true" />
       <div className="relative max-w-7xl mx-auto px-5 sm:px-6 pt-36 pb-28 md:py-40 text-center w-full fade-up hero-content">
@@ -213,24 +214,24 @@ function Hero() {
           <Rocket className="w-4 h-4" /> Imprenditore Tech · Napoli
         </div>
         <h1 className="text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-8xl font-extrabold text-white leading-tight tracking-tight">
-          Costruisco <span className="text-shine">prodotti digitali</span>
-          <br className="hidden md:block" /> che lavorano per te
+          <span className="split-word">Costruisco</span> <ScrambleText text="prodotti digitali" className="text-shine" />
+          <br className="hidden md:block" /> <span className="split-word" style={{animationDelay:".25s"}}>che lavorano per te</span>
         </h1>
         <p className="mt-6 text-lg md:text-xl text-white/60 max-w-2xl mx-auto">
           Sono Walter Zannoni, imprenditore tech a Napoli: siti, web app, AI e cybersecurity.
           E sto aprendo Divin, il mio bar lido a Ostia.
         </p>
         <div className="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 max-w-sm sm:max-w-none mx-auto">
-          <a href="#progetti">
+          <Magnetic><a href="#progetti">
             <Button size="lg" className="w-full sm:w-auto bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white border-0 px-8 shadow-[0_10px_40px_rgba(124,58,237,0.45)] magnetic btn-shine pulse-ring">
               Vedi i concept <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
-          </a>
-          <a href="#contatti">
+          </a></Magnetic>
+          <Magnetic><a href="#contatti">
             <Button size="lg" variant="outline" className="w-full sm:w-auto border-white/25 text-white hover:bg-white/10 bg-white/5 backdrop-blur px-8">
               Lavoriamo insieme
             </Button>
-          </a>
+          </a></Magnetic>
         </div>
         <div className="mt-12 flex flex-wrap justify-center gap-2.5 text-xs sm:text-sm text-white/70">
           {["Siti & Web App","Soluzioni AI","Cybersecurity","Napoli · tutta Italia"].map(c=>(<span key={c} className="px-3.5 py-1.5 rounded-full border border-white/15 bg-white/5 backdrop-blur">{c}</span>))}
@@ -371,7 +372,7 @@ function Pricing() {
               key={pl.name}
               data-stagger onMouseMove={spot} onMouseLeave={untilt} className={`relative spotlight glass tilt rounded-[2rem] p-8 flex flex-col border hover:shadow-[0_28px_70px_rgba(0,0,0,0.5)] ${
                 pl.highlight
-                  ? "glow-border border-violet-400/70 bg-gradient-to-b from-violet-600/25 to-cyan-500/10 shadow-[0_0_60px_rgba(139,92,246,0.35)] md:-my-4 md:py-12"
+                  ? "glow-border gradient-border border-violet-400/70 bg-gradient-to-b from-violet-600/25 to-cyan-500/10 shadow-[0_0_60px_rgba(139,92,246,0.35)] md:-my-4 md:py-12"
                   : "border-white/10 bg-white/[0.03] hover:border-white/25"
               }`}
             >
@@ -571,7 +572,7 @@ function Contact() {
         ) : (
           <form
             onSubmit={handleSubmit}
-            className="mt-10 rounded-3xl border border-white/10 bg-black/40 backdrop-blur-xl p-8 space-y-4"
+            className="gradient-border mt-10 rounded-3xl border border-white/10 bg-black/40 backdrop-blur-xl p-8 space-y-4"
           >
             <div className="grid sm:grid-cols-2 gap-4">
               <Input
@@ -674,7 +675,7 @@ export default function Home() {
     return ()=>{io.disconnect();removeEventListener("scroll",onScroll);cancelAnimationFrame(raf);}; },[]);
   return (
     <div className="min-h-screen bg-[#050510] text-white overflow-x-clip">
-      <div id="scroll-progress" className="scroll-progress" aria-hidden="true" />
+      <div id="scroll-progress" className="scroll-progress" aria-hidden="true" /><CursorGlow /><div className="noise-overlay" aria-hidden="true" />
       <a href="#servizi" className="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:bg-violet-600 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:m-3">Salta al contenuto</a>
       <SEO
         title="Walter Zannoni"
