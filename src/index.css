@@ -92,3 +92,24 @@
 .fade-up { animation: fadeUp .9s ease-out both; }
 .float-slow { animation: floatSlow 7s ease-in-out infinite; }
 .bounce-soft { animation: bounceSoft 1.8s ease-in-out infinite; }
+
+/* Redesign 2026 */
+@keyframes meshMove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes aurora{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,-40px) scale(1.15)}66%{transform:translate(-40px,30px) scale(.95)}}
+@keyframes shine{from{background-position:200% center}to{background-position:-200% center}}
+.mesh{background:linear-gradient(120deg,#050510,#1b0b3d,#042f3e,#2a0a4a,#050510);background-size:300% 300%;animation:meshMove 16s ease infinite}
+.aurora{animation:aurora 14s ease-in-out infinite}
+.text-shine{background:linear-gradient(110deg,#a78bfa,#f0abfc,#67e8f9,#a78bfa);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.marquee-track{display:flex;width:max-content;animation:marquee 28s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.14)}
+.spotlight{position:relative;overflow:hidden}
+.spotlight::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(167,139,250,.22),transparent 45%);opacity:0;transition:opacity .35s;pointer-events:none}
+.spotlight:hover::before{opacity:1}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.reveal.visible{opacity:1;transform:none}
+.grid-bg{background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 60% at 50% 40%,black,transparent)}
+.magnetic{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+.magnetic:hover{transform:translateY(-3px) scale(1.03)}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.marquee-track,.mesh,.aurora,.text-shine{animation:none}}
