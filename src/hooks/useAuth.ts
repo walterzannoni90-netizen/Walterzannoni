@@ -7,7 +7,8 @@ type UseAuthOptions = {
   redirectPath?: string;
 };
 
-export function useAuth(_options?: UseAuthOptions) {
+export function useAuth(options?: UseAuthOptions) {
+  void options;
   const [session, setSession] = useState<Session | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
