@@ -23,6 +23,25 @@ export default function Login() {
     if (!isLoading && isAuthenticated) navigate("/");
   }, [isAuthenticated, isLoading, navigate]);
 
+  async function handleForgotPassword() {
+    setError(null);
+    setNotice(null);
+    if (!email.trim()) {
+      setError("Scrivi prima la tua email qui sopra, poi premi “Password dimenticata?”.");
+      return;
+    }
+    setBusy(true);
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+      redirectTo: "https://walterzannoni.com/login",
+    });
+    setBusy(false);
+    if (error) {
+      setError("Non sono riuscito a inviare l’email di recupero. Controlla l’indirizzo e riprova tra qualche minuto.");
+    } else {
+      setNotice("Se l’email è registrata, riceverai un link per impostare una nuova password. Controlla anche la cartella spam.");
+    }
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
@@ -80,8 +99,8 @@ export default function Login() {
           <div className="flex flex-col items-center text-center">
             <img
               src="/projects/logo.webp"
-              alt="Logo Walter Zannoni"
-              className="w-20 h-20 mb-5 drop-shadow-[0_0_20px_rgba(139,92,246,0.7)]"
+              alt="Walter Zannoni in versione robot"
+              className="w-20 h-20 mb-5 aspect-square object-cover rounded-full border-2 border-violet-400/60 ring-4 ring-violet-500/20 drop-shadow-[0_0_20px_rgba(139,92,246,0.7)]"
             />
             <h1 className="text-2xl font-bold text-white">
               {mode === "login" ? "Accedi" : "Crea il tuo account"}
@@ -118,39 +137,66 @@ export default function Login() {
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             {mode === "register" && (
+              <div className="space-y-1.5">
+                <label htmlFor="login-name" className="text-sm text-white/70">Nome e cognome</label>
+                <Input
+                  id="login-name"
+                  type="text"
+                  autoComplete="name"
+                  placeholder="Nome e cognome"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="bg-white/5 border-white/15 text-white placeholder:text-white/40"
+                />
+              </div>
+            )}
+            <div className="space-y-1.5">
+              <label htmlFor="login-email" className="text-sm text-white/70">Email</label>
               <Input
-                type="text"
-                placeholder="Nome e cognome"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
+                id="login-email"
+                type="email"
+                autoComplete="email"
+                placeholder="La tua email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 className="bg-white/5 border-white/15 text-white placeholder:text-white/40"
               />
-            )}
-            <Input
-              type="email"
-              placeholder="Email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="bg-white/5 border-white/15 text-white placeholder:text-white/40"
-            />
-            <Input
-              type="password"
-              placeholder="Password (min. 6 caratteri)"
-              required
-              minLength={6}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="bg-white/5 border-white/15 text-white placeholder:text-white/40"
-            />
+            </div>
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between gap-3">
+                <label htmlFor="login-password" className="text-sm text-white/70">Password</label>
+                {mode === "login" && (
+                  <button
+                    type="button"
+                    onClick={handleForgotPassword}
+                    disabled={busy}
+                    className="text-sm text-cyan-300 underline underline-offset-2 hover:text-cyan-200 disabled:opacity-50"
+                  >
+                    Password dimenticata?
+                  </button>
+                )}
+              </div>
+              <Input
+                id="login-password"
+                type="password"
+                autoComplete={mode === "login" ? "current-password" : "new-password"}
+                placeholder={mode === "register" ? "Password (min. 6 caratteri)" : "La tua password"}
+                required
+                minLength={6}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="bg-white/5 border-white/15 text-white placeholder:text-white/40"
+              />
+            </div>
 
             {error && (
-              <p className="text-sm text-red-400 bg-red-500/10 border border-red-500/30 rounded-lg px-3 py-2">
+              <p role="alert" className="text-sm text-red-400 bg-red-500/10 border border-red-500/30 rounded-lg px-3 py-2">
                 {error}
               </p>
             )}
             {notice && (
-              <p className="text-sm text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-lg px-3 py-2">
+              <p role="status" className="text-sm text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-lg px-3 py-2">
                 {notice}
               </p>
             )}

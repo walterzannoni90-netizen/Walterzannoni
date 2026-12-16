@@ -59,7 +59,6 @@ const services = [
 
 const spot = (e: React.MouseEvent<HTMLElement>) => { const el=e.currentTarget; const r=el.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; el.style.setProperty("--mx", `${e.clientX-r.left}px`); el.style.setProperty("--my", `${e.clientY-r.top}px`); el.style.setProperty("--ry", `${x*11}deg`); el.style.setProperty("--rx", `${y*-9}deg`); };
 const untilt = (e: React.MouseEvent<HTMLElement>) => { e.currentTarget.style.setProperty("--rx","0deg"); e.currentTarget.style.setProperty("--ry","0deg"); };
-function CountUp({to,suffix=""}:{to:number;suffix?:string}){ const [v,setV]=useState(to); const ref=useRef<HTMLSpanElement>(null); useEffect(()=>{ if(matchMedia("(prefers-reduced-motion: reduce)").matches) return; const el=ref.current; if(!el) return; let raf=0; const io=new IntersectionObserver(es=>{ if(!es[0].isIntersecting) return; io.disconnect(); const t0=performance.now(); const tick=(t:number)=>{ const k=Math.min(1,(t-t0)/1300); setV(Math.round(to*(1-Math.pow(1-k,3)))); if(k<1) raf=requestAnimationFrame(tick); }; raf=requestAnimationFrame(tick); },{threshold:.5}); io.observe(el); return ()=>{io.disconnect();cancelAnimationFrame(raf);}; },[to]); return <span ref={ref}>{v}{suffix}</span>; }
 function Marquee(){ const items=["SITI WEB","WEB APP","INTELLIGENZA ARTIFICIALE","CYBERSECURITY","DATABASE","AUTOMAZIONI","NAPOLI → ITALIA"]; const row=[...items,...items]; return (<div className="marquee marquee-tilt overflow-hidden border-y border-white/10 bg-black/60 py-4" aria-hidden="true"><div className="marquee-track gap-10 pr-10">{row.map((t,i)=>(<span key={i} className="flex items-center gap-10 text-sm font-bold tracking-[0.3em] text-white/50 whitespace-nowrap">{t}<span className="text-violet-400">✦</span></span>))}</div></div>); }
 function Navbar() {
   const { user, isAuthenticated, logout } = useAuth();
@@ -92,7 +91,7 @@ function Navbar() {
     >
       <nav className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
         <a href="#home" className="flex items-center gap-2.5 text-white font-bold text-lg tracking-tight">
-          <img src="/projects/logo.webp" alt="Logo Walter Zannoni" className="w-10 h-10 float-slow drop-shadow-[0_0_12px_rgba(139,92,246,0.6)]" />
+          <img src="/projects/logo.webp" alt="Walter Zannoni in versione robot" className="w-10 h-10 rounded-full object-cover ring-2 ring-violet-400/60 float-slow drop-shadow-[0_0_12px_rgba(139,92,246,0.6)]" />
           Walter<span className="text-violet-400">Zannoni</span>
         </a>
 
@@ -210,6 +209,7 @@ function Hero() {
       <div className="absolute -top-32 left-1/4 w-96 h-96 bg-violet-600/40 rounded-full blur-[120px] pointer-events-none aurora hero-orb" aria-hidden="true" />
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-fuchsia-500/30 rounded-full blur-[120px] pointer-events-none aurora hero-orb" aria-hidden="true" />
       <div className="relative max-w-7xl mx-auto px-5 sm:px-6 pt-36 pb-28 md:py-40 text-center w-full fade-up hero-content">
+        <img src="/projects/logo.webp" alt="Walter Zannoni in versione robot" className="mx-auto mb-6 w-24 h-24 sm:w-28 sm:h-28 aspect-square object-cover rounded-full border-2 border-violet-400/60 ring-4 ring-violet-500/20 shadow-[0_18px_50px_rgba(124,58,237,0.55)] float-slow" />
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-violet-400/40 bg-violet-500/10 text-violet-300 text-sm mb-8">
           <Rocket className="w-4 h-4" /> Imprenditore Tech · Napoli
         </div>
@@ -237,7 +237,7 @@ function Hero() {
           {["Siti & Web App","Soluzioni AI","Cybersecurity","Napoli · tutta Italia"].map(c=>(<span key={c} className="px-3.5 py-1.5 rounded-full border border-white/15 bg-white/5 backdrop-blur">{c}</span>))}
         </div>
         <div className="mt-12 flex justify-center gap-8 sm:gap-14 text-center" aria-label="In breve">
-          {[{n:4,l:"aree di lavoro"},{n:3,l:"piani chiari"},{n:2,l:"progetti: tech + Divin"}].map(s=>(<div key={s.l}><p className="text-3xl sm:text-4xl font-extrabold text-shine"><CountUp to={s.n}/></p><p className="text-xs sm:text-sm text-white/50 mt-1">{s.l}</p></div>))}
+          {[{n:4,l:"aree di lavoro"},{n:3,l:"piani chiari"},{n:2,l:"progetti: tech + Divin"}].map(s=>(<div key={s.l}><p className="text-3xl sm:text-4xl font-extrabold text-shine">{s.n}</p><p className="text-xs sm:text-sm text-white/50 mt-1">{s.l}</p></div>))}
         </div>
         <a href="#servizi" aria-label="Scorri ai servizi" className="mt-14 inline-flex flex-col items-center gap-1 text-white/40 hover:text-white/80 transition-colors text-xs tracking-widest uppercase">Scorri<span className="bounce-soft text-base">↓</span></a>
       </div>
@@ -256,11 +256,11 @@ function Services() {
         <h2 className="text-3xl md:text-5xl font-bold text-white text-center mt-3">
           Servizi su misura per il web
         </h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5 mt-14 auto-rows-fr">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-14 items-stretch">
           {services.map((s) => (
             <div
               key={s.title}
-              data-stagger onMouseMove={spot} onMouseLeave={untilt} className={`group spotlight glass tilt rounded-[1.75rem] p-7 hover:border-violet-400/60 hover:shadow-[0_24px_60px_rgba(124,58,237,0.35)] ${s.title==="Soluzioni AI"?"lg:col-span-2":""}`}
+              data-stagger onMouseMove={spot} onMouseLeave={untilt} className={`group spotlight glass tilt h-full rounded-[1.75rem] p-7 hover:border-violet-400/60 hover:shadow-[0_24px_60px_rgba(124,58,237,0.35)]`}
             >
               <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500/20 to-cyan-400/20 flex items-center justify-center mb-4 icon-pop">
                 <s.icon className="w-6 h-6 text-violet-300" />
@@ -366,18 +366,18 @@ function Pricing() {
         <p className="text-white/50 text-center mt-4 max-w-xl mx-auto">
           Ogni progetto è unico: questi sono i prezzi di partenza. Contattami per un preventivo su misura, sempre gratuito.
         </p>
-        <div className="grid md:grid-cols-3 gap-6 lg:gap-8 mt-14 items-stretch max-w-md md:max-w-none mx-auto">
+        <div className="grid md:grid-cols-3 gap-6 lg:gap-8 mt-16 pt-2 items-stretch max-w-md md:max-w-none mx-auto">
           {allPlans.map((pl) => (
             <div
               key={pl.name}
-              data-stagger onMouseMove={spot} onMouseLeave={untilt} className={`relative spotlight glass tilt rounded-[2rem] p-8 flex flex-col border hover:shadow-[0_28px_70px_rgba(0,0,0,0.5)] ${
+              data-stagger onMouseMove={spot} onMouseLeave={untilt} className={`relative glass tilt rounded-[2rem] p-8 flex flex-col border hover:shadow-[0_28px_70px_rgba(0,0,0,0.5)] ${
                 pl.highlight
-                  ? "glow-border gradient-border border-violet-400/70 bg-gradient-to-b from-violet-600/25 to-cyan-500/10 shadow-[0_0_60px_rgba(139,92,246,0.35)] md:-my-4 md:py-12"
+                  ? "glow-border gradient-border border-violet-400/70 bg-gradient-to-b from-violet-600/25 to-cyan-500/10 shadow-[0_0_60px_rgba(139,92,246,0.35)]"
                   : "border-white/10 bg-white/[0.03] hover:border-white/25"
               }`}
             >
               {pl.highlight && (
-                <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 text-xs font-bold px-4 py-1.5 rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 text-white whitespace-nowrap">
+                <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-10 text-xs font-bold px-4 py-1.5 rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 text-white whitespace-nowrap shadow-lg">
                   CONSIGLIATO
                 </span>
               )}
@@ -426,8 +426,8 @@ function About() {
         <div className="shrink-0">
           <img
             src="/projects/logo.webp"
-            alt="Logo Walter Zannoni"
-            className="w-48 h-48 md:w-64 md:h-64 float-slow drop-shadow-[0_0_40px_rgba(139,92,246,0.5)]"
+            alt="Walter Zannoni in versione robot, ritratto futuristico violetto e ciano"
+            className="w-48 h-48 md:w-64 md:h-64 aspect-square object-cover rounded-[2rem] border border-violet-400/40 ring-1 ring-white/10 shadow-[0_24px_70px_rgba(124,58,237,0.45)] float-slow"
           />
         </div>
         <div>
@@ -442,8 +442,7 @@ function About() {
           </p>
           <p className="text-white/60 mt-4 text-lg leading-relaxed">
             Parli sempre direttamente con me, dall’idea alla pubblicazione:
-            niente giri di parole, niente promesse impossibili. E il pinguino
-            qui accanto? È il mio socio. 🐧
+            niente giri di parole, niente promesse impossibili. E il robot qui accanto? Sono io, in versione 2026. 🤖
           </p>
           <div className="flex gap-8 mt-8">
             <div>
@@ -512,8 +511,8 @@ function Divin() {
         </p>
         <p className="text-white/45 mt-4">Seguimi su Instagram per gli aggiornamenti sull’apertura.</p>
         <a href="https://www.instagram.com/walterzannoni" target="_blank" rel="noreferrer" className="inline-block mt-8">
-          <Button size="lg" variant="outline" className="border-amber-300/40 text-amber-100 hover:bg-amber-400/10 bg-transparent px-8">
-            <Instagram className="w-4 h-4 mr-2" /> @walterzannoni
+          <Button size="lg" className="btn-shine bg-gradient-to-r from-amber-400 to-rose-500 hover:from-amber-300 hover:to-rose-400 text-black font-bold border-0 px-8 shadow-[0_14px_40px_rgba(245,158,11,0.4)]">
+            <Instagram className="w-5 h-5 mr-2" /> Segui Divin su Instagram · @walterzannoni
           </Button>
         </a>
       </div>
@@ -524,6 +523,7 @@ function Divin() {
 function Contact() {
   const { isAuthenticated, user } = useAuth();
   const [form, setForm] = useState({ name: "", email: "", plan: "", message: "" });
+  const [privacy, setPrivacy] = useState(false);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -617,6 +617,20 @@ function Contact() {
               onChange={(e) => setForm({ ...form, message: e.target.value })}
               className="bg-white/5 border-white/15 text-white placeholder:text-white/40"
             />
+            <label htmlFor="privacy-consent" className="flex items-start gap-3 text-sm text-white/65 cursor-pointer">
+              <input
+                id="privacy-consent"
+                type="checkbox"
+                required
+                checked={privacy}
+                onChange={(e) => setPrivacy(e.target.checked)}
+                className="mt-0.5 h-4 w-4 shrink-0 accent-violet-500"
+              />
+              <span>
+                Ho letto l’<Link to="/privacy" className="text-cyan-300 underline underline-offset-2 hover:text-cyan-200">informativa privacy</Link> e
+                acconsento al trattamento dei miei dati per essere ricontattato sul preventivo. *
+              </span>
+            </label>
             {error && (
               <p role="alert" className="text-sm text-red-300 bg-red-500/10 border border-red-500/30 rounded-lg px-3 py-2">
                 {error}
@@ -625,7 +639,7 @@ function Contact() {
             <Button
               type="submit"
               size="lg"
-              disabled={busy}
+              disabled={busy || !privacy}
               className="btn-shine w-full bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white border-0"
             >
               {busy ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Send className="w-4 h-4 mr-2" />}
@@ -655,10 +669,10 @@ function Footer() {
     <footer className="border-t border-white/10 bg-[#050510] py-8">
       <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-3 text-sm text-white/40">
         <span className="flex items-center gap-2">
-          <img src="/projects/logo.webp" alt="" className="w-6 h-6" />
+          <img src="/projects/logo.webp" alt="Walter Zannoni in versione robot" className="w-6 h-6 rounded-full object-cover ring-1 ring-violet-400/50" />
           © {new Date().getFullYear()} Walter Zannoni — Imprenditore Tech · Napoli
         </span>
-        <span>AI · Cybersecurity · Web — e Divin, in apertura a Ostia 🏖️</span>
+        <span className="flex items-center gap-4"><Link to="/privacy" className="hover:text-white underline-offset-2 hover:underline">Privacy</Link><span>AI · Cybersecurity · Web — e Divin, in apertura a Ostia 🏖️</span></span>
       </div>
     </footer>
   );
