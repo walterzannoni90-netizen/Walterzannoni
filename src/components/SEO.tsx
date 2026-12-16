@@ -6,14 +6,15 @@ interface SEOProps {
   ogImage?: string;
   ogType?: string;
   path?: string;
+  noIndex?: boolean;
 }
 
-const SITE_NAME = "Walter Zannoni — Web & AI Developer";
-const BASE_URL = "https://walterzannoni.dev";
-const DEFAULT_DESC = "Sviluppatore web e specialista AI. Trasformo idee in prodotti digitali: siti, web app, database e soluzioni basate sull'intelligenza artificiale.";
+const SITE_NAME = "Walter Zannoni";
+const BASE_URL = "https://walterzannoni.com";
+const DEFAULT_DESC = "Walter Zannoni, imprenditore tech a Napoli: siti, web app, AI e cybersecurity. Founder di Divin, bar lido in apertura a Ostia.";
 
-export function SEO({ title, description = DEFAULT_DESC, ogImage = "/projects/logo.png", ogType = "website", path = "" }: SEOProps) {
-  const fullTitle = `${title} | ${SITE_NAME}`;
+export function SEO({ title, description = DEFAULT_DESC, ogImage = "/projects/logo.webp", ogType = "website", path = "", noIndex = false }: SEOProps) {
+  const fullTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
   const url = `${BASE_URL}${path}`;
 
   return (
@@ -21,6 +22,8 @@ export function SEO({ title, description = DEFAULT_DESC, ogImage = "/projects/lo
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
+      {noIndex && <meta name="robots" content="noindex, nofollow" />}
+      <meta property="og:locale" content="it_IT" />
 
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />

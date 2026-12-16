@@ -10,21 +10,20 @@ const projects = getAllProjects().map(p => ({
   desc: p.desc,
   tech: p.tech,
   date: p.date,
-  link: p.link,
 }));
 
-export function ProjectsList() {
+export function ProjectsList({ standalone = false }: { standalone?: boolean }) {
   return (
-    <section id="progetti" className="py-24 px-6 bg-neutral-950/50">
-      <SEO title="Progetti" description="Una selezione di progetti: web app, e-commerce, piattaforme AI, mobile app e siti web." path="/progetti" />
+    <section id="progetti" className={`py-24 px-6 bg-neutral-950/50 scroll-mt-16 text-white ${standalone ? "min-h-screen" : ""}`}>
+      <SEO title="Progetti" description="Concept e prototipi di Walter Zannoni: web app, e-commerce, piattaforme AI, mobile e siti web." path="/progetti" />
       <div className="max-w-7xl mx-auto">
         <header className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
-            Progetti <span className="text-violet-400">recenti</span>
+            Concept e <span className="text-violet-400">prototipi</span>
           </h2>
           <p className="text-xl text-neutral-400 max-w-2xl mx-auto">
-            Una selezione di lavori: web app, e-commerce, piattaforme AI e mobile.
-            Ogni progetto nasce da un problema reale e si risolve con codice pulito.
+            Esempi di ciò che posso costruire: web app, e-commerce, piattaforme AI e mobile.
+            Sono concept dimostrativi, presentati per mostrare approccio, design e tecnologie.
           </p>
         </header>
 
@@ -38,7 +37,7 @@ export function ProjectsList() {
                 <div className="aspect-video relative overflow-hidden">
                   <img
                     src={p.img}
-                    alt={p.title}
+                    alt={`Anteprima concept ${p.title}`}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
                   />
@@ -76,11 +75,11 @@ export function ProjectsList() {
           ))}
         </div>
 
-        <div className="text-center mt-12">
-          <p className="text-neutral-500 mb-4">
-            Vuoi vedere tutti i progetti? <Link to="/progetti" className="text-violet-400 hover:underline">Visualizza la lista completa</Link>
-          </p>
-        </div>
+        {standalone && (
+          <div className="text-center mt-12">
+            <Link to="/" className="text-violet-300 hover:underline">← Torna alla home</Link>
+          </div>
+        )}
       </div>
     </section>
   );
