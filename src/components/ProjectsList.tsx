@@ -19,7 +19,7 @@ export function ProjectsList({ standalone = false }: { standalone?: boolean }) {
       <div className="max-w-7xl mx-auto">
         <header className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
-            Concept e <span className="text-violet-400">prototipi</span>
+            Concept e <span className="text-shine">prototipi</span>
           </h2>
           <p className="text-xl text-neutral-400 max-w-2xl mx-auto">
             Esempi di ciò che posso costruire: web app, e-commerce, piattaforme AI e mobile.
@@ -31,14 +31,14 @@ export function ProjectsList({ standalone = false }: { standalone?: boolean }) {
           {projects.map((p) => (
             <article
               key={p.slug}
-              className="group relative bg-neutral-900/80 border border-neutral-800 rounded-2xl overflow-hidden transition-all duration-300 hover:border-violet-500/50 hover:shadow-[0_0_40px_rgba(139,92,246,0.1)]"
+              className="group relative glass spotlight rounded-[1.75rem] overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:border-violet-400/60 hover:shadow-[0_28px_70px_rgba(139,92,246,0.28)]"
             >
               <Link to={`/progetti/${p.slug}`} className="block">
                 <div className="aspect-video relative overflow-hidden">
                   <img
                     src={p.img}
                     alt={`Anteprima concept ${p.title}`}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-transparent to-transparent" />
