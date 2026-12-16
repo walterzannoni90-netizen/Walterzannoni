@@ -1,10 +1,10 @@
 import { Routes, Route, useNavigate } from 'react-router'
-import { useEffect } from 'react'
+import { useEffect, lazy, Suspense } from 'react'
 import Home from './pages/Home'
-import Login from "./pages/Login"
-import AreaRiservata from "./pages/AreaRiservata"
-import NotFound from "./pages/NotFound"
-import { ProjectDetailPage } from "./pages/ProjectDetail"
+const Login = lazy(() => import("./pages/Login"))
+const AreaRiservata = lazy(() => import("./pages/AreaRiservata"))
+const NotFound = lazy(() => import("./pages/NotFound"))
+const ProjectDetailPage = lazy(() => import("./pages/ProjectDetail").then(m => ({ default: m.ProjectDetailPage })))
 import { ProjectsList } from "./components/ProjectsList"
 
 function RedirectHandler() {
@@ -31,14 +31,16 @@ export default function App() {
   return (
     <>
       <RedirectHandler />
+      <Suspense fallback={<div className="min-h-screen bg-[#050510]" aria-label="Caricamento" />}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/area-riservata" element={<AreaRiservata />} />
-        <Route path="/progetti" element={<ProjectsList />} />
+        <Route path="/progetti" element={<ProjectsList standalone />} />
         <Route path="/progetti/:slug" element={<ProjectDetailPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      </Suspense>
     </>
   )
 }
