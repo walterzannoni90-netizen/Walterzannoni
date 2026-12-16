@@ -31,7 +31,7 @@ import {
   Code2,
   LifeBuoy,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const services = [
   {
@@ -56,8 +56,10 @@ const services = [
   },
 ];
 
-const spot = (e: React.MouseEvent<HTMLElement>) => { const r=e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--mx", `${e.clientX-r.left}px`); e.currentTarget.style.setProperty("--my", `${e.clientY-r.top}px`); };
-function Marquee(){ const items=["SITI WEB","WEB APP","INTELLIGENZA ARTIFICIALE","CYBERSECURITY","DATABASE","AUTOMAZIONI","NAPOLI → ITALIA"]; const row=[...items,...items]; return (<div className="marquee overflow-hidden border-y border-white/10 bg-black/60 py-4" aria-hidden="true"><div className="marquee-track gap-10 pr-10">{row.map((t,i)=>(<span key={i} className="flex items-center gap-10 text-sm font-bold tracking-[0.3em] text-white/50 whitespace-nowrap">{t}<span className="text-violet-400">✦</span></span>))}</div></div>); }
+const spot = (e: React.MouseEvent<HTMLElement>) => { const el=e.currentTarget; const r=el.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; el.style.setProperty("--mx", `${e.clientX-r.left}px`); el.style.setProperty("--my", `${e.clientY-r.top}px`); el.style.setProperty("--ry", `${x*11}deg`); el.style.setProperty("--rx", `${y*-9}deg`); };
+const untilt = (e: React.MouseEvent<HTMLElement>) => { e.currentTarget.style.setProperty("--rx","0deg"); e.currentTarget.style.setProperty("--ry","0deg"); };
+function CountUp({to,suffix=""}:{to:number;suffix?:string}){ const [v,setV]=useState(to); const ref=useRef<HTMLSpanElement>(null); useEffect(()=>{ if(matchMedia("(prefers-reduced-motion: reduce)").matches) return; const el=ref.current; if(!el) return; let raf=0; const io=new IntersectionObserver(es=>{ if(!es[0].isIntersecting) return; io.disconnect(); const t0=performance.now(); const tick=(t:number)=>{ const k=Math.min(1,(t-t0)/1300); setV(Math.round(to*(1-Math.pow(1-k,3)))); if(k<1) raf=requestAnimationFrame(tick); }; raf=requestAnimationFrame(tick); },{threshold:.5}); io.observe(el); return ()=>{io.disconnect();cancelAnimationFrame(raf);}; },[to]); return <span ref={ref}>{v}{suffix}</span>; }
+function Marquee(){ const items=["SITI WEB","WEB APP","INTELLIGENZA ARTIFICIALE","CYBERSECURITY","DATABASE","AUTOMAZIONI","NAPOLI → ITALIA"]; const row=[...items,...items]; return (<div className="marquee marquee-tilt overflow-hidden border-y border-white/10 bg-black/60 py-4" aria-hidden="true"><div className="marquee-track gap-10 pr-10">{row.map((t,i)=>(<span key={i} className="flex items-center gap-10 text-sm font-bold tracking-[0.3em] text-white/50 whitespace-nowrap">{t}<span className="text-violet-400">✦</span></span>))}</div></div>); }
 function Navbar() {
   const { user, isAuthenticated, logout } = useAuth();
   const [scrolled, setScrolled] = useState(false);
@@ -89,7 +91,7 @@ function Navbar() {
     >
       <nav className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
         <a href="#home" className="flex items-center gap-2.5 text-white font-bold text-lg tracking-tight">
-          <img src="/projects/logo.webp" alt="Logo Walter Zannoni" className="w-10 h-10 drop-shadow-[0_0_12px_rgba(139,92,246,0.6)]" />
+          <img src="/projects/logo.webp" alt="Logo Walter Zannoni" className="w-10 h-10 float-slow drop-shadow-[0_0_12px_rgba(139,92,246,0.6)]" />
           Walter<span className="text-violet-400">Zannoni</span>
         </a>
 
@@ -98,7 +100,7 @@ function Navbar() {
             <a
               key={l.href}
               href={l.href}
-              className="text-sm text-white/70 hover:text-white transition-colors"
+              className="nav-link text-sm text-white/70 hover:text-white transition-colors"
             >
               {l.label}
             </a>
@@ -133,7 +135,7 @@ function Navbar() {
             <Link to="/login">
               <Button
                 size="sm"
-                className="bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white border-0"
+                className="bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white border-0 btn-shine"
               >
                 Accedi / Registrati
               </Button>
@@ -189,18 +191,24 @@ function Navbar() {
 }
 
 function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(()=>{ const el=ref.current; if(!el||matchMedia("(prefers-reduced-motion: reduce)").matches) return; let raf=0; const fine=matchMedia("(pointer: fine)").matches;
+    const move=(e:MouseEvent)=>{ if(!fine) return; cancelAnimationFrame(raf); raf=requestAnimationFrame(()=>{ el.style.setProperty("--px",String(e.clientX/innerWidth-.5)); el.style.setProperty("--py",String(e.clientY/innerHeight-.5)); }); };
+    const scroll=()=>{ cancelAnimationFrame(raf); raf=requestAnimationFrame(()=>el.style.setProperty("--sy",String(Math.min(scrollY,900)))); };
+    addEventListener("mousemove",move,{passive:true}); addEventListener("scroll",scroll,{passive:true}); scroll();
+    return ()=>{removeEventListener("mousemove",move);removeEventListener("scroll",scroll);cancelAnimationFrame(raf);}; },[]);
   return (
-    <section id="home" className="relative min-h-screen flex items-center overflow-hidden mesh">
+    <section ref={ref} id="home" className="relative min-h-screen flex items-center overflow-hidden mesh">
       <img
         src="/projects/hero.webp"
         alt=""
         fetchPriority="high"
-        className="absolute inset-0 w-full h-full object-cover hero-zoom"
+        className="absolute inset-0 w-full h-full object-cover hero-img"
       />
       <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-[#12082e]/45 to-[#050510]" /><div className="absolute inset-0 grid-bg" aria-hidden="true" />
-      <div className="absolute -top-32 left-1/4 w-96 h-96 bg-violet-600/40 rounded-full blur-[120px] pointer-events-none aurora" aria-hidden="true" />
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-fuchsia-500/30 rounded-full blur-[120px] pointer-events-none aurora" aria-hidden="true" />
-      <div className="relative max-w-7xl mx-auto px-5 sm:px-6 pt-36 pb-28 md:py-40 text-center w-full fade-up">
+      <div className="absolute -top-32 left-1/4 w-96 h-96 bg-violet-600/40 rounded-full blur-[120px] pointer-events-none aurora hero-orb" aria-hidden="true" />
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-fuchsia-500/30 rounded-full blur-[120px] pointer-events-none aurora hero-orb" aria-hidden="true" />
+      <div className="relative max-w-7xl mx-auto px-5 sm:px-6 pt-36 pb-28 md:py-40 text-center w-full fade-up hero-content">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-violet-400/40 bg-violet-500/10 text-violet-300 text-sm mb-8">
           <Rocket className="w-4 h-4" /> Imprenditore Tech · Napoli
         </div>
@@ -214,7 +222,7 @@ function Hero() {
         </p>
         <div className="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 max-w-sm sm:max-w-none mx-auto">
           <a href="#progetti">
-            <Button size="lg" className="w-full sm:w-auto bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white border-0 px-8 shadow-[0_10px_40px_rgba(124,58,237,0.45)] magnetic">
+            <Button size="lg" className="w-full sm:w-auto bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white border-0 px-8 shadow-[0_10px_40px_rgba(124,58,237,0.45)] magnetic btn-shine pulse-ring">
               Vedi i concept <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
           </a>
@@ -227,15 +235,21 @@ function Hero() {
         <div className="mt-12 flex flex-wrap justify-center gap-2.5 text-xs sm:text-sm text-white/70">
           {["Siti & Web App","Soluzioni AI","Cybersecurity","Napoli · tutta Italia"].map(c=>(<span key={c} className="px-3.5 py-1.5 rounded-full border border-white/15 bg-white/5 backdrop-blur">{c}</span>))}
         </div>
+        <div className="mt-12 flex justify-center gap-8 sm:gap-14 text-center" aria-label="In breve">
+          {[{n:4,l:"aree di lavoro"},{n:3,l:"piani chiari"},{n:2,l:"progetti: tech + Divin"}].map(s=>(<div key={s.l}><p className="text-3xl sm:text-4xl font-extrabold text-shine"><CountUp to={s.n}/></p><p className="text-xs sm:text-sm text-white/50 mt-1">{s.l}</p></div>))}
+        </div>
         <a href="#servizi" aria-label="Scorri ai servizi" className="mt-14 inline-flex flex-col items-center gap-1 text-white/40 hover:text-white/80 transition-colors text-xs tracking-widest uppercase">Scorri<span className="bounce-soft text-base">↓</span></a>
       </div>
+      <span className="float-chip hidden lg:block absolute left-[7%] top-[30%] px-4 py-2 rounded-full glass text-sm text-cyan-200" aria-hidden="true">🤖 AI</span>
+      <span className="float-chip d1 hidden lg:block absolute right-[7%] top-[26%] px-4 py-2 rounded-full glass text-sm text-violet-200" aria-hidden="true">🛡️ Cybersecurity</span>
+      <span className="float-chip d2 hidden lg:block absolute right-[11%] bottom-[22%] px-4 py-2 rounded-full glass text-sm text-fuchsia-200" aria-hidden="true">⚡ Web App</span>
     </section>
   );
 }
 
 function Services() {
   return (
-    <section data-reveal id="servizi" className="py-24 scroll-mt-16 bg-[#050510]">
+    <section data-reveal id="servizi" className="section-line py-24 scroll-mt-16 bg-[#050510]">
       <div className="max-w-7xl mx-auto px-6">
         <p className="text-violet-400 text-sm font-semibold tracking-widest uppercase text-center">Cosa faccio</p>
         <h2 className="text-3xl md:text-5xl font-bold text-white text-center mt-3">
@@ -245,9 +259,9 @@ function Services() {
           {services.map((s) => (
             <div
               key={s.title}
-              onMouseMove={spot} className={`group spotlight glass rounded-[1.75rem] p-7 hover:border-violet-400/60 hover:-translate-y-2 hover:shadow-[0_24px_60px_rgba(124,58,237,0.25)] transition-all duration-300 ${s.title==="Soluzioni AI"?"lg:col-span-2":""}`}
+              data-stagger onMouseMove={spot} onMouseLeave={untilt} className={`group spotlight glass tilt rounded-[1.75rem] p-7 hover:border-violet-400/60 hover:shadow-[0_24px_60px_rgba(124,58,237,0.35)] ${s.title==="Soluzioni AI"?"lg:col-span-2":""}`}
             >
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500/20 to-cyan-400/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500/20 to-cyan-400/20 flex items-center justify-center mb-4 icon-pop">
                 <s.icon className="w-6 h-6 text-violet-300" />
               </div>
               <h3 className="text-lg font-semibold text-white">{s.title}</h3>
@@ -339,7 +353,7 @@ function Pricing() {
   const allPlans = dbPlans ?? plans;
 
   return (
-    <section data-reveal id="prezzi" className="py-24 scroll-mt-16 bg-[#08081a] relative overflow-hidden">
+    <section data-reveal id="prezzi" className="section-line py-24 scroll-mt-16 bg-[#08081a] relative overflow-hidden">
       <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[130px] pointer-events-none" />
       <div className="relative max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-center gap-2 text-cyan-300 text-sm font-semibold tracking-widest uppercase">
@@ -355,9 +369,9 @@ function Pricing() {
           {allPlans.map((pl) => (
             <div
               key={pl.name}
-              onMouseMove={spot} className={`relative spotlight glass rounded-[2rem] p-8 flex flex-col border transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_60px_rgba(0,0,0,0.45)] ${
+              data-stagger onMouseMove={spot} onMouseLeave={untilt} className={`relative spotlight glass tilt rounded-[2rem] p-8 flex flex-col border hover:shadow-[0_28px_70px_rgba(0,0,0,0.5)] ${
                 pl.highlight
-                  ? "border-violet-400/70 bg-gradient-to-b from-violet-600/25 to-cyan-500/10 shadow-[0_0_60px_rgba(139,92,246,0.35)] md:-my-4 md:py-12"
+                  ? "glow-border border-violet-400/70 bg-gradient-to-b from-violet-600/25 to-cyan-500/10 shadow-[0_0_60px_rgba(139,92,246,0.35)] md:-my-4 md:py-12"
                   : "border-white/10 bg-white/[0.03] hover:border-white/25"
               }`}
             >
@@ -387,7 +401,7 @@ function Pricing() {
                 <Button
                   className={`w-full ${
                     pl.highlight
-                      ? "bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white border-0"
+                      ? "btn-shine bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white border-0"
                       : "border-white/25 text-white hover:bg-white/10 bg-transparent"
                   }`}
                   variant={pl.highlight ? "default" : "outline"}
@@ -406,13 +420,13 @@ function Pricing() {
 
 function About() {
   return (
-    <section data-reveal id="chi-sono" className="py-24 scroll-mt-16 bg-[#08081a]">
+    <section data-reveal id="chi-sono" className="section-line py-24 scroll-mt-16 bg-[#08081a]">
       <div className="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
         <div className="shrink-0">
           <img
             src="/projects/logo.webp"
             alt="Logo Walter Zannoni"
-            className="w-48 h-48 md:w-64 md:h-64 drop-shadow-[0_0_40px_rgba(139,92,246,0.5)]"
+            className="w-48 h-48 md:w-64 md:h-64 float-slow drop-shadow-[0_0_40px_rgba(139,92,246,0.5)]"
           />
         </div>
         <div>
@@ -459,7 +473,7 @@ const steps = [
 
 function Process() {
   return (
-    <section className="py-24 bg-[#050510]">
+    <section className="section-line py-24 bg-[#050510]">
       <div className="max-w-7xl mx-auto px-6">
         <p className="text-violet-400 text-sm font-semibold tracking-widest uppercase text-center">Come lavoro</p>
         <h2 className="text-3xl md:text-5xl font-bold text-white text-center mt-3">
@@ -467,8 +481,8 @@ function Process() {
         </h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-14">
           {steps.map((st) => (
-            <div key={st.title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 hover:border-violet-400/40 transition-colors">
-              <st.icon className="w-7 h-7 text-cyan-300" aria-hidden="true" />
+            <div key={st.title} data-stagger onMouseMove={spot} onMouseLeave={untilt} className="tilt spotlight rounded-2xl border border-white/10 bg-white/[0.03] p-6 hover:border-violet-400/40 transition-colors">
+              <st.icon className="w-7 h-7 text-cyan-300 icon-pop" aria-hidden="true" />
               <h3 className="text-lg font-semibold text-white mt-4">{st.title}</h3>
               <p className="text-sm text-white/55 mt-2 leading-relaxed">{st.desc}</p>
             </div>
@@ -481,7 +495,7 @@ function Process() {
 
 function Divin() {
   return (
-    <section data-reveal id="divin" className="py-16 md:py-20 bg-[#08081a] relative overflow-hidden scroll-mt-20">
+    <section data-reveal id="divin" className="section-line py-16 md:py-20 bg-[#08081a] relative overflow-hidden scroll-mt-20">
       <div className="absolute -bottom-40 right-0 w-[500px] h-[500px] bg-amber-500/10 rounded-full blur-[130px] pointer-events-none" />
       <div className="relative max-w-5xl mx-auto px-6 text-center">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-300/40 bg-amber-400/10 text-amber-200 text-sm">
@@ -534,7 +548,7 @@ function Contact() {
   }
 
   return (
-    <section data-reveal id="contatti" className="py-24 scroll-mt-16 bg-[#050510] relative overflow-hidden">
+    <section data-reveal id="contatti" className="section-line py-24 scroll-mt-16 bg-[#050510] relative overflow-hidden">
       <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-violet-600/20 rounded-full blur-[120px] pointer-events-none" />
       <div className="relative max-w-3xl mx-auto px-6">
         <h2 className="text-3xl md:text-5xl font-bold text-white text-center">
@@ -611,7 +625,7 @@ function Contact() {
               type="submit"
               size="lg"
               disabled={busy}
-              className="w-full bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white border-0"
+              className="btn-shine w-full bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white border-0"
             >
               {busy ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Send className="w-4 h-4 mr-2" />}
               Invia la richiesta
@@ -650,9 +664,17 @@ function Footer() {
 }
 
 export default function Home() {
-  useEffect(()=>{ const els=document.querySelectorAll("[data-reveal]"); els.forEach(el=>el.classList.add("reveal")); const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target);}}),{threshold:0.12}); els.forEach(el=>io.observe(el)); return ()=>io.disconnect(); },[]);
+  useEffect(()=>{ const els=document.querySelectorAll("[data-reveal]"); els.forEach(el=>el.classList.add("reveal"));
+    const items=document.querySelectorAll("[data-stagger]"); items.forEach((el,i)=>{ el.classList.add("reveal-item"); (el as HTMLElement).style.transitionDelay=`${(i%4)*110}ms`; });
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target); setTimeout(()=>{(e.target as HTMLElement).style.transitionDelay="0ms";},1000);}}),{threshold:0.1,rootMargin:"0px 0px -40px 0px"});
+    els.forEach(el=>io.observe(el)); items.forEach(el=>io.observe(el));
+    const bar=document.getElementById("scroll-progress"); let raf=0;
+    const onScroll=()=>{ cancelAnimationFrame(raf); raf=requestAnimationFrame(()=>{ const max=document.documentElement.scrollHeight-innerHeight; if(bar) bar.style.transform=`scaleX(${max>0?scrollY/max:0})`; }); };
+    addEventListener("scroll",onScroll,{passive:true}); onScroll();
+    return ()=>{io.disconnect();removeEventListener("scroll",onScroll);cancelAnimationFrame(raf);}; },[]);
   return (
-    <div className="min-h-screen bg-[#050510] text-white">
+    <div className="min-h-screen bg-[#050510] text-white overflow-x-clip">
+      <div id="scroll-progress" className="scroll-progress" aria-hidden="true" />
       <a href="#servizi" className="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:bg-violet-600 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:m-3">Salta al contenuto</a>
       <SEO
         title="Walter Zannoni"
