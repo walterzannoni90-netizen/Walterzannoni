@@ -26,7 +26,6 @@ import {
   CheckCircle2,
   UserRound,
   ShieldCheck,
-  Palmtree,
   MessagesSquare,
   PenTool,
   Code2,
@@ -75,7 +74,6 @@ function Navbar() {
     { href: "#home", label: "Home" },
     { href: "#servizi", label: "Servizi" },
     { href: "#chi-sono", label: "Chi sono" },
-    { href: "#divin", label: "Divin" },
     { href: "#progetti", label: "Progetti" },
     { href: "#prezzi", label: "Prezzi" },
     { href: "#contatti", label: "Contatti" },
@@ -219,7 +217,6 @@ function Hero() {
         </h1>
         <p className="mt-6 text-lg md:text-xl text-white/60 max-w-2xl mx-auto">
           Sono Walter Zannoni, imprenditore tech a Napoli: siti, web app, AI e cybersecurity.
-          E sto aprendo Divin, il mio bar lido a Ostia.
         </p>
         <div className="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 max-w-sm sm:max-w-none mx-auto">
           <Magnetic><a href="#progetti">
@@ -237,7 +234,7 @@ function Hero() {
           {["Siti & Web App","Soluzioni AI","Cybersecurity","Napoli · tutta Italia"].map(c=>(<span key={c} className="px-3.5 py-1.5 rounded-full border border-white/15 bg-white/5 backdrop-blur">{c}</span>))}
         </div>
         <div className="mt-12 flex justify-center gap-8 sm:gap-14 text-center" aria-label="In breve">
-          {[{n:4,l:"aree di lavoro"},{n:3,l:"piani chiari"},{n:2,l:"progetti: tech + Divin"}].map(s=>(<div key={s.l}><p className="text-3xl sm:text-4xl font-extrabold text-shine">{s.n}</p><p className="text-xs sm:text-sm text-white/50 mt-1">{s.l}</p></div>))}
+          {[{n:4,l:"aree di lavoro"},{n:3,l:"piani chiari"},{n:2,l:"prodotti propri"}].map(s=>(<div key={s.l}><p className="text-3xl sm:text-4xl font-extrabold text-shine">{s.n}</p><p className="text-xs sm:text-sm text-white/50 mt-1">{s.l}</p></div>))}
         </div>
         <a href="#servizi" aria-label="Scorri ai servizi" className="mt-14 inline-flex flex-col items-center gap-1 text-white/40 hover:text-white/80 transition-colors text-xs tracking-widest uppercase">Scorri<span className="bounce-soft text-base">↓</span></a>
       </div>
@@ -453,10 +450,6 @@ function About() {
               <p className="text-3xl font-extrabold text-transparent bg-gradient-to-r from-violet-300 to-cyan-300 bg-clip-text">AI · Web</p>
               <p className="text-sm text-white/50 mt-1">Cybersecurity inclusa</p>
             </div>
-            <div>
-              <p className="text-3xl font-extrabold text-transparent bg-gradient-to-r from-violet-300 to-cyan-300 bg-clip-text">Divin</p>
-              <p className="text-sm text-white/50 mt-1">Bar lido a Ostia, in apertura</p>
-            </div>
           </div>
         </div>
       </div>
@@ -488,33 +481,6 @@ function Process() {
             </div>
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
-
-function Divin() {
-  return (
-    <section data-reveal id="divin" className="section-line py-16 md:py-20 bg-[#08081a] relative overflow-hidden scroll-mt-20">
-      <div className="absolute -bottom-40 right-0 w-[500px] h-[500px] bg-amber-500/10 rounded-full blur-[130px] pointer-events-none" />
-      <div className="relative max-w-5xl mx-auto px-6 text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-300/40 bg-amber-400/10 text-amber-200 text-sm">
-          <Palmtree className="w-4 h-4" aria-hidden="true" /> In apertura a Ostia
-        </div>
-        <h2 className="text-3xl md:text-5xl font-extrabold text-white mt-6">
-          🏖️ Divin <span className="bg-gradient-to-r from-amber-300 to-rose-300 bg-clip-text text-transparent">Bar Lido</span>
-        </h2>
-        <p className="text-white/60 mt-6 text-lg leading-relaxed max-w-2xl mx-auto">
-          Il mio secondo lavoro: sono il founder di Divin, il bar lido che sto aprendo a Ostia.
-          Stessa filosofia del mio lavoro tech — costruire qualcosa di reale, curato nei
-          dettagli e pensato per le persone.
-        </p>
-        <p className="text-white/45 mt-4">Seguimi su Instagram per gli aggiornamenti sull’apertura.</p>
-        <a href="https://www.instagram.com/walterzannoni" target="_blank" rel="noreferrer" className="inline-block mt-8">
-          <Button size="lg" className="btn-shine bg-gradient-to-r from-amber-400 to-rose-500 hover:from-amber-300 hover:to-rose-400 text-black font-bold border-0 px-8 shadow-[0_14px_40px_rgba(245,158,11,0.4)]">
-            <Instagram className="w-5 h-5 mr-2" /> Segui Divin su Instagram · @walterzannoni
-          </Button>
-        </a>
       </div>
     </section>
   );
@@ -672,7 +638,7 @@ function Footer() {
           <img src="/projects/logo.webp" alt="Walter Zannoni in versione robot" className="w-6 h-6 rounded-full object-cover ring-1 ring-violet-400/50" />
           © {new Date().getFullYear()} Walter Zannoni — Imprenditore Tech · Napoli
         </span>
-        <span className="flex items-center gap-4"><Link to="/privacy" className="hover:text-white underline-offset-2 hover:underline">Privacy</Link><span>AI · Cybersecurity · Web — e Divin, in apertura a Ostia 🏖️</span></span>
+        <span className="flex items-center gap-4"><Link to="/privacy" className="hover:text-white underline-offset-2 hover:underline">Privacy</Link><span>AI · Cybersecurity · Web</span></span>
       </div>
     </footer>
   );
@@ -693,7 +659,7 @@ export default function Home() {
       <a href="#servizi" className="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:bg-violet-600 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:m-3">Salta al contenuto</a>
       <SEO
         title="Walter Zannoni"
-        description="Walter Zannoni, imprenditore tech a Napoli: siti, web app, AI e cybersecurity. Founder di Divin, bar lido in apertura a Ostia."
+        description="Walter Zannoni, imprenditore tech a Napoli: siti, web app, AI e cybersecurity."
         path="/"
       />
       <Navbar />
@@ -703,7 +669,6 @@ export default function Home() {
       <About />
       <ProjectsList />
       <Process />
-      <Divin />
       <Pricing />
       <Contact />
       <Footer />
