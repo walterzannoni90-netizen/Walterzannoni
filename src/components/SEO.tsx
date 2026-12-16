@@ -11,10 +11,10 @@ interface SEOProps {
 
 const SITE_NAME = "Walter Zannoni";
 const BASE_URL = "https://walterzannoni.com";
-const DEFAULT_DESC = "Walter Zannoni, imprenditore tech a Napoli: siti, web app, AI e cybersecurity. Founder di Divin, bar lido in apertura a Ostia.";
+const DEFAULT_DESC = "Walter Zannoni, imprenditore tech a Napoli: siti, web app, AI e cybersecurity.";
 
 export function SEO({ title, description = DEFAULT_DESC, ogImage = "/projects/logo.webp", ogType = "website", path = "", noIndex = false }: SEOProps) {
-  const fullTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
+  const fullTitle = title === SITE_NAME ? "Walter Zannoni — Imprenditore Tech, AI & Web | Napoli" : `${title} | ${SITE_NAME}`;
   const url = `${BASE_URL}${path}`;
 
   return (

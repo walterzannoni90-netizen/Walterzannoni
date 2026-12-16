@@ -17,12 +17,23 @@ const untilt=(e:React.MouseEvent<HTMLElement>)=>{e.currentTarget.style.setProper
 export function ProjectsList({ standalone = false }: { standalone?: boolean }) {
   return (
     <section id="progetti" className={`section-line py-24 px-6 bg-neutral-950/50 scroll-mt-16 text-white ${standalone ? "min-h-screen" : ""}`}>
-      <SEO title="Progetti" description="Concept e prototipi di Walter Zannoni: web app, e-commerce, piattaforme AI, mobile e siti web." path="/progetti" />
+      {standalone && <SEO title="Concept e prototipi" description="Concept e prototipi di Walter Zannoni: web app, e-commerce, piattaforme AI, mobile e siti web." path="/progetti" />}
+      {standalone && (
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4 pb-10">
+          <Link to="/" className="flex items-center gap-2.5 font-bold text-lg tracking-tight">
+            <img src="/projects/logo.webp" alt="Walter Zannoni in versione robot" className="w-10 h-10 rounded-full object-cover ring-2 ring-violet-400/60" />
+            Walter<span className="text-violet-400">Zannoni</span>
+          </Link>
+          <Link to="/" className="text-sm text-white/70 hover:text-white border border-white/20 rounded-full px-4 py-2">← Torna alla home</Link>
+        </div>
+      )}
       <div className="max-w-7xl mx-auto">
         <header className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
-            Concept e <span className="text-shine">prototipi</span>
-          </h2>
+          {standalone ? (
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">Concept e <span className="text-shine">prototipi</span></h1>
+          ) : (
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">Concept e <span className="text-shine">prototipi</span></h2>
+          )}
           <p className="text-xl text-neutral-400 max-w-2xl mx-auto">
             Esempi di ciò che posso costruire: web app, e-commerce, piattaforme AI e mobile.
             Sono concept dimostrativi, presentati per mostrare approccio, design e tecnologie.

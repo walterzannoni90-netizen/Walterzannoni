@@ -101,14 +101,14 @@ export function ScrambleText({ text, className = "" }: { text: string; className
   useEffect(() => {
     const el = ref.current;
     if (!el || reduced()) return;
-    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#<>/_*+";
+    const chars = "abcdefghijklmnopqrstuvwxyz·";
     let raf = 0;
     const io = new IntersectionObserver((es) => {
       if (!es[0].isIntersecting) return;
       io.disconnect();
-      const t0 = performance.now(), dur = 1100;
+      const t0 = performance.now(), dur = 650;
       const tick = (t: number) => {
-        const k = Math.min(1, (t - t0) / dur), reveal = Math.floor(k * text.length);
+        const k = Math.min(1, (t - t0) / dur), reveal = Math.floor((1 - Math.pow(1 - k, 2)) * text.length);
         setOut(text.split("").map((c, i) => (c === " " || i < reveal ? c : chars[Math.floor(Math.random() * chars.length)])).join(""));
         if (k < 1) raf = requestAnimationFrame(tick); else setOut(text);
       };
