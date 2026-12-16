@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /login
+Disallow: /area-riservata
 
-Sitemap: https://walterzannoni.dev/sitemap.xml
+Sitemap: https://walterzannoni.com/sitemap.xml
