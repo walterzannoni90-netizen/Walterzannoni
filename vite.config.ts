@@ -26,5 +26,13 @@ export default defineConfig({
   build: {
     outDir: path.resolve(__dirname, "dist/public"),
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ["react", "react-dom", "react-router"],
+          supabase: ["@supabase/supabase-js"],
+        },
+      },
+    },
   },
 });
